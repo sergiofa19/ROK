@@ -17,34 +17,64 @@ const DATA = {};
    Requisitos APROXIMADOS: nivel necesario = (CH objetivo - 1 - offset).
    Ajusta 'from' y 'offset' si el juego cambia algo. */
 DATA.buildings = [
-  { id: 'wall',      name: 'Muralla',              icon: '🧱', from: 2,  offset: 0, critical: true,  note: 'Cuello de botella nº1: sus tiempos y costes crecen muy rápido. Empieza por ella.' },
-  { id: 'academy',   name: 'Academia',             icon: '🎓', from: 4,  offset: 0, critical: true,  note: 'Desbloquea tecnologías; sin ella no avanzas en investigación.' },
-  { id: 'hospital',  name: 'Hospital',             icon: '🏥', from: 4,  offset: 0, critical: true,  note: 'Capacidad de curación. Mantén varios hospitales al nivel exigido.' },
-  { id: 'tavern',    name: 'Taberna',              icon: '🍺', from: 6,  offset: 0, critical: true,  note: 'Cofres diarios de comandantes. No la dejes atrás.' },
-  { id: 'watch',     name: 'Torre de Vigilancia',  icon: '🗼', from: 12, offset: 0, critical: true,  note: 'Mejora la defensa de la ciudad; suele exigirse en CH altos.' },
-  { id: 'castle',    name: 'Castillo',             icon: '🏯', from: 22, offset: 0, critical: true,  note: 'Capacidad de marcha/rally; exigido en la recta final.' },
-  { id: 'barracks',  name: 'Cuartel',              icon: '⚔️', from: 5,  offset: 0, critical: false, note: 'Entrena infantería.' },
-  { id: 'archery',   name: 'Campo de Tiro',        icon: '🏹', from: 5,  offset: 0, critical: false, note: 'Entrena arqueros.' },
-  { id: 'stable',    name: 'Establo',              icon: '🐎', from: 5,  offset: 0, critical: false, note: 'Entrena caballería.' },
-  { id: 'siege',     name: 'Taller de Asedio',     icon: '🛠️', from: 5,  offset: 0, critical: false, note: 'Entrena asedio.' },
-  { id: 'alliance',  name: 'Centro de Alianza',    icon: '🤝', from: 6,  offset: 1, critical: false, note: 'Ayudas, regalos y tecnología de alianza.' },
-  { id: 'storehouse',name: 'Almacén',              icon: '📦', from: 6,  offset: 2, critical: false, note: 'Sube la protección de recursos.' },
-  { id: 'scout',     name: 'Campamento de Exploración', icon: '🧭', from: 3, offset: 2, critical: false, note: 'Explorar niebla y cofres.' },
-  { id: 'trading',   name: 'Puesto Comercial',     icon: '⚖️', from: 8,  offset: 2, critical: false, note: 'Intercambio de recursos.' },
-  { id: 'heroes',    name: 'Salón de Héroes',      icon: '🎖️', from: 7,  offset: 3, critical: false, note: 'Capacidad de marcha y experiencia.' },
-  { id: 'farm',      name: 'Granja',               icon: '🌾', from: 3,  offset: 1, critical: false, note: 'Producción de comida.' },
-  { id: 'lumber',    name: 'Aserradero',           icon: '🪵', from: 3,  offset: 1, critical: false, note: 'Producción de madera.' },
-  { id: 'quarry',    name: 'Cantera',              icon: '🪨', from: 3,  offset: 1, critical: false, note: 'Producción de piedra.' },
-  { id: 'mine',      name: 'Mina de Oro',          icon: '🪙', from: 3,  offset: 1, critical: false, note: 'Producción de oro.' }
+  { id: 'wall',      name: 'Muralla',                   icon: '🧱', critical: true,  note: 'Requisito en todos los saltos desde CH3: es la ruta crítica. Empieza siempre por ella.' },
+  { id: 'tavern',    name: 'Taberna',                   icon: '🍺', critical: true,  note: 'Requisito en todos los saltos desde CH6.' },
+  { id: 'quarry',    name: 'Cantera',                   icon: '🪨', critical: true,  note: 'Requisito en todos los saltos desde CH6.' },
+  { id: 'academy',   name: 'Academia',                  icon: '🎓', critical: true,  note: 'Aparece cada pocos niveles; sin ella no avanzas en investigación.' },
+  { id: 'hospital',  name: 'Hospital',                  icon: '🏥', critical: true,  note: 'Capacidad de curación. Mantén los hospitales al nivel exigido.' },
+  { id: 'storehouse',name: 'Almacén',                   icon: '📦', critical: false, note: 'Sube la protección de recursos.' },
+  { id: 'scout',     name: 'Campamento de Exploración', icon: '🧭', critical: false, note: 'Exploración de niebla y cofres.' },
+  { id: 'lumber',    name: 'Aserradero',                icon: '🪵', critical: false, note: 'Producción de madera.' },
+  { id: 'archery',   name: 'Campo de Tiro',             icon: '🏹', critical: false, note: 'Entrena arqueros.' },
+  { id: 'farm',      name: 'Granja',                    icon: '🌾', critical: false, note: 'Producción de comida.' },
+  { id: 'barracks',  name: 'Cuartel',                   icon: '⚔️', critical: false, note: 'Entrena infantería.' },
+  { id: 'stable',    name: 'Establo',                   icon: '🐎', critical: false, note: 'Entrena caballería.' },
+  { id: 'siege',     name: 'Taller de Asedio',          icon: '🛠️', critical: false, note: 'Entrena asedio.' },
+  { id: 'alliance',  name: 'Centro de Alianza',         icon: '🤝', critical: false, note: 'Ayudas, regalos y tecnología de alianza.' },
+  { id: 'trading',   name: 'Puesto Comercial',          icon: '⚖️', critical: false, note: 'Intercambio de recursos.' },
+  { id: 'mine',      name: 'Mina de Oro',               icon: '🪙', critical: false, note: 'Producción de oro.' }
 ];
 
+/* Guía de subida de Ayuntamiento (correo de alianza "ch guide").
+   Clave = CH al que quieres subir. Cada item es [edificio, nivel]; si no se indica nivel,
+   es CH objetivo - 1. Si falta un CH en esta tabla, la web lo avisa: añádelo aquí. */
+DATA.chGuideSource = 'Fuente: guía de alianza ("ch guide", 2026/12/06). Nivel de cada edificio = CH objetivo − 1, salvo que se indique otro.';
+(function () {
+  const base = [['quarry'], ['tavern'], ['wall']];
+  DATA.chGuide = {
+    2:  { items: [['lumber'], ['archery'], ['scout']] },
+    3:  { items: [['wall', 2]] },
+    4:  { items: [['wall', 3]] },
+    5:  { items: [['hospital', 4], ['wall']] },
+    6:  { items: [['quarry', 5], ['tavern', 5], ['wall'], ['scout', 5]] },
+    7:  { items: [...base, ['storehouse']] },
+    8:  { items: [...base, ['farm', 7], ['barracks', 7]] },
+    9:  { items: [...base, ['alliance', 8]] },
+    10: { items: [...base, ['academy', 9]] },
+    11: { items: [...base, ['quarry', 10], ['stable', 10], ['hospital', 10]] },
+    12: { items: [...base, ['storehouse', 11]] },
+    /* 13: falta en las capturas */
+    14: { items: [...base, ['alliance', 13], ['mine', 13], ['trading']] },
+    15: { items: [...base, ['scout']] },
+    16: { items: [...base, ['academy']] },
+    17: { items: [...base, ['farm', 16], ['barracks', 16], ['hospital']] },
+    18: { items: [...base, ['storehouse']] },
+    19: { items: [...base, ['quarry', 18], ['stable']] },
+    20: { items: [...base, ['alliance']] },
+    21: { items: [...base, ['academy']] },
+    22: { items: [...base, ['lumber', 21], ['archery', 21], ['hospital', 21]] },
+    23: { items: [...base, ['storehouse']] },
+    24: { items: [...base, ['siege']] },
+    25: { items: [...base, ['mine'], ['trading']], note: 'La captura se corta aquí: la guía menciona "2k gems for blueprint…". Completa esta línea con la captura entera.' }
+  };
+})();
+
 DATA.chNotes = [
-  { ch: '1-9',   text: 'Arranque: prioriza Muralla, Academia y Hospital. No gastes gemas, usa las ayudas de alianza y completa la cadena de misiones.' },
-  { ch: '10-15', text: 'Ahorra aceleradores de construcción/investigación para los saltos grandes. Monta una marcha de caballería rápida para recoger runas y unirte a rallies.' },
-  { ch: '16-17', text: 'Fase de preparación para T4 (aprox.): edificios militares altos, Academia y tecnologías militares. Comprueba los requisitos en el juego antes de gastar.' },
-  { ch: '18-21', text: 'Estabiliza hospitales y almacén; empieza a acumular aceleradores de entrenamiento y curación para KvK.' },
-  { ch: '22',    text: 'Según la wiki de la comunidad, aquí se obtiene la 5.ª marcha: tendrás 5 marchas de recolección/combate.' },
-  { ch: '23-25', text: 'Recta final: Castillo y Torre de Vigilancia suelen ser los cuellos de botella. Planifica con 1-2 semanas de antelación y no gastes aceleradores universales fuera de plan.' }
+  { ch: '2-5',   text: 'Aserradero, Campo de Tiro y Campamento de Exploración para CH2; después Muralla (nv 2-4) y Hospital 4. La Muralla manda desde CH3.' },
+  { ch: '6-12',  text: 'Cantera, Taberna y Muralla se suben en cada salto; cada nivel añade un edificio extra (Almacén, Granja, Cuartel, Centro de Alianza, Academia, Establo, Hospital).' },
+  { ch: '13',    text: 'Falta en la guía aportada: añade el CH13 en DATA.chGuide cuando tengas la captura.' },
+  { ch: '14-21', text: 'Siguen Cantera, Taberna y Muralla en todos los saltos; el extra alterna Centro de Alianza, Puesto Comercial, Campamento, Academia, Granja/Cuartel/Hospital, Almacén y Establo.' },
+  { ch: '22-25', text: 'CH22 pide Aserradero, Campo de Tiro y Hospital a nv 21; CH24 el Taller de Asedio; CH25 Mina de Oro y Puesto Comercial más gemas para el plano (según la guía).' }
 ];
 
 DATA.daily = [
@@ -75,10 +105,10 @@ DATA.commanders = [
     why: 'Comandante inicial de China y base de infantería F2P: aguanta en primera línea mientras tu economía crece.',
     notes: ['Ideal para tu primera marcha de infantería y para guarnición temprana.', 'Cuando tengas un legendario de infantería, pasa a Sun Tzu a secundario o a guarnición.'] },
 
-  { id: 'bjorn', name: 'Bjorn Ironside', rarity: 'legendary', type: 'cavalry', tags: ['Caballería', 'Por confirmar', 'Por confirmar'],
-    roles: ['open', 'rally'], seasons: ['kvk2', 'kvk3'], skill: '5511', verify: true,
-    why: 'Legendario de caballería orientado a daño. No pude contrastar sus especialidades exactas: comprueba su árbol en el juego antes de gastar talentos.',
-    notes: ['Revisa su ficha en el juego (especialidades y pericia).', 'Como cualquier legendario: no desbloquees habilidades 2-4 hasta tener la 1.ª al máximo.'] },
+  { id: 'bjorn', name: 'Bjorn Ironside', rarity: 'epic', type: 'infantry', tags: ['Infantería', 'Habilidad', 'Ataque'],
+    roles: ['open'], seasons: ['kvk1', 'kvk2'], skill: '5111',
+    why: 'Épico de infantería para campo abierto y ataques a ciudades: genera ira con su activa y aplica debilitaciones. Su mejor pareja es Sun Tzu.',
+    notes: ['Sube pronto la habilidad 1: su pasiva "Booming Warsong" la potencia.', 'Según las guías, no merece la pena como líder de rally en servidores veteranos.', 'Para jugadores nuevos se recomienda el árbol de infantería (más aguante); el de Habilidad/Ataque busca más daño explosivo.', 'Parejas citadas: Sun Tzu (la mejor), Boudica (añade curación) y Eulji Mundeok.'] },
 
   { id: 'aethelflaed', name: 'Æthelflæd', rarity: 'legendary', type: 'mixed', tags: ['Liderazgo', 'Pacificación', 'Apoyo'],
     roles: ['open', 'rally', 'pve'], seasons: ['kvk1', 'kvk2'], skill: '5511',
@@ -140,30 +170,30 @@ DATA.commanders = [
     why: 'Fácil de conseguir y muy eficaz para atacar ciudades y estructuras en rallies tempranos.',
     notes: ['Elección sencilla para ataques a ciudades en early game.'] },
 
-  { id: 'scipio-prime', name: 'Escipión Prime', rarity: 'legendary', type: 'infantry', tags: ['Infantería', 'Por confirmar', 'Por confirmar'],
-    roles: ['open'], seasons: ['soc'], skill: '5511', verify: true,
-    why: 'Daño en área sostenido para campo abierto; suele emparejarse con Guan Yu. Verifica su ficha actual.',
-    notes: ['La pareja Guan Yu + Escipión Prime se cita como opción de campo abierto en infantería.'] },
+  { id: 'scipio-prime', name: 'Escipión Prime', rarity: 'legendary', type: 'infantry', tags: ['Infantería', 'Habilidad', 'Apoyo'],
+    roles: ['open'], seasons: ['kvk3', 'soc'], skill: '5511',
+    why: 'Infantería de campo abierto: su fuerza está en el árbol de Infantería, y el de Apoyo añade ira y curación. Se recomienda una marcha de infantería completa.',
+    notes: ['Parejas citadas: Guan Yu, Alejandro Magno, Trajano, Cheok Jun-Gyeong y Honda Tadakatsu.', 'Rejuvenate (Apoyo) solo necesita 2 puntos: da mucha ira.', 'La guía no indica orden de habilidades: sube la 1.ª y desbloquea el resto según tengas esculturas.'] },
 
-  { id: 'nevsky', name: 'Alejandro Nevsky', rarity: 'legendary', type: 'cavalry', tags: ['Caballería', 'Por confirmar', 'Por confirmar'],
-    roles: ['open', 'rally'], seasons: ['kvk3', 'soc'], skill: '5511', verify: true,
-    why: 'Uno de los líderes de caballería del campo abierto en Conquista; muy usado con Juana Prime.',
-    notes: ['Verifica sus especialidades y la pericia en el juego.'] },
+  { id: 'nevsky', name: 'Alejandro Nevsky', rarity: 'legendary', type: 'cavalry', tags: ['Caballería', 'Versatilidad', 'Habilidad'],
+    roles: ['open', 'rally'], seasons: ['kvk3', 'soc'], skill: '5511',
+    why: 'Caballería de campo abierto: valoración 5/5 en campo abierto, 4/5 en rally y 3/5 defendiendo. Se usa mucho como secundario; su pareja de referencia es Juana de Arco Prime.',
+    notes: ['Build: daño de habilidad y generación de ira para ciclar las activas.', 'Para rally se cita con Xiang Yu o Chandragupta Maurya; en campo abierto, cualquier comandante de caballería.', 'La guía no da orden de habilidades: usa el estándar 5511.'] },
 
   { id: 'guanyu', name: 'Guan Yu', rarity: 'legendary', type: 'infantry', tags: ['Infantería', 'Conquista', 'Habilidad'],
     roles: ['open', 'rally'], seasons: ['kvk2', 'kvk3', 'soc'], skill: '5111',
     why: 'Silencia y hace daño explosivo: rompe los ciclos de habilidades enemigos.',
     notes: ['Con empezar por la 1.ª habilidad a 5 ya rinde.', 'En Conquista la infantería ha perdido peso frente a caballería y arqueros.'] },
 
-  { id: 'liuche', name: 'Liu Che', rarity: 'legendary', type: 'mixed', tags: ['Por confirmar', 'Por confirmar', 'Por confirmar'],
-    roles: ['open'], seasons: ['kvk3', 'soc'], skill: '5511', verify: true,
-    why: 'No pude contrastar sus especialidades ni su rol. Consulta su ficha en el juego y ajústala aquí cuando la tengas.',
-    notes: ['Edita este objeto en app.js (tags, type, roles) cuando confirmes sus datos.'] },
+  { id: 'liuche', name: 'Liu Che', rarity: 'legendary', type: 'infantry', tags: ['Infantería', 'Versatilidad', 'Ataque'],
+    roles: ['open'], seasons: ['kvk3', 'soc'], skill: '5511',
+    why: 'Infantería pensada para grandes peleas de campo abierto, no para guarnición ni rally. Su árbol de talentos es relativamente débil, por lo que muchas guías lo usan como secundario.',
+    notes: ['Parejas citadas: Gorgo (la mejor), Escipión Prime, y como principal a Sargón el Grande o Guan Yu.', 'La guía no indica orden de habilidades: usa el estándar 5511.'] },
 
-  { id: 'zhuge', name: 'Zhuge Liang', rarity: 'legendary', type: 'archer', tags: ['Arquería', 'Por confirmar', 'Habilidad'],
-    roles: ['open'], seasons: ['kvk3', 'soc'], skill: '5511', verify: true,
-    why: 'Arquero de campo abierto: genera ira rápido para ciclar su activa y acumular daño; pareja con Nabucodonosor.',
-    notes: ['Build de campo abierto: prioriza nodos del árbol de Habilidad que den generación de ira.'] },
+  { id: 'zhuge', name: 'Zhuge Liang', rarity: 'legendary', type: 'archer', tags: ['Arquería', 'Habilidad', 'Por confirmar'],
+    roles: ['open', 'rally'], seasons: ['kvk3', 'soc'], skill: '5511', verify: true,
+    why: 'Arquero de campo abierto: su árbol de Habilidad genera ira para ciclar la activa. La guía recomienda una marcha de arqueros completa.',
+    notes: ['Orden según la guía: activa a 5, 2 estrellas; habilidad 2 a 5, 3 estrellas; a 4 estrellas desbloquea la 4.ª pero no la subas todavía (5511).', 'Build de campo abierto: Rejuvenate, luego Feral Nature, árbol de Arquería (Venomous Sting) y el resto en Full Quiver y Razor Sharp.', 'Parejas citadas: Boudica Prime (con Zhuge de secundario), Henry (Zhuge de principal), Cyrus el Grande, YSG y Nabucodonosor.', 'No pude confirmar la tercera rama de su árbol.'] },
 
   { id: 'alexander', name: 'Alejandro Magno', rarity: 'legendary', type: 'infantry', tags: ['Infantería', 'Versatilidad', 'Ataque'],
     roles: ['open', 'fast'], seasons: ['kvk3', 'soc'], skill: '5551',
@@ -175,6 +205,11 @@ DATA.commanders = [
     why: 'Secundario de infantería con aguante y apoyo: encaja con comandantes que necesitan sobrevivir.',
     notes: ['Rinde mejor como secundario que como principal.'] },
 
+  { id: 'joan-prime', name: 'Juana de Arco Prime', rarity: 'legendary', type: 'cavalry', tags: ['Caballería', 'Apoyo', 'Habilidad'],
+    roles: ['open'], seasons: ['kvk3', 'soc'], skill: '5511',
+    why: 'Caballería de "cañón de cristal": mucho daño directo y poca defensa. Se recomienda una marcha de caballería completa.',
+    notes: ['Orden según la guía: activa a 5, 2 estrellas; habilidad 2 a 5, 3 estrellas; a 4 estrellas desbloquea la 4.ª y luego la pericia (5511).', 'Talentos: solo 2 puntos en Rejuvenate (Apoyo) y el resto en el árbol de Caballería; Emergency Protection es útil.', 'Parejas citadas: Alejandro Nevsky (la favorita del autor), Xiang Yu (más daño, sin defensa), Honda Tadakatsu y Mehmed II.'] },
+
   { id: 'cleopatra', name: 'Cleopatra VII', rarity: 'legendary', type: 'gather', tags: ['Integración', 'Recolección', 'Apoyo'],
     roles: ['gather'], seasons: ['kvk1', 'kvk2'], skill: '1500',
     why: 'Recolectora legendaria: solo vale la pena subir su habilidad de recolección y su árbol de recolección.',
@@ -185,10 +220,10 @@ DATA.commanders = [
     why: 'Arquera de PvE accesible; se cita junto a Boudica Prime como combinación de campo abierto.',
     notes: ['Buena opción de bajo coste para farmear bárbaros.'] },
 
-  { id: 'nebuchadnezzar', name: 'Nabucodonosor II', rarity: 'legendary', type: 'archer', tags: ['Arquería', 'Por confirmar', 'Por confirmar'],
-    roles: ['open'], seasons: ['kvk3', 'soc'], skill: '5511', verify: true,
-    why: 'Arquero de apoyo/daño; secundario habitual de Zhuge Liang en campo abierto.',
-    notes: ['Verifica sus especialidades en el juego.'] }
+  { id: 'nebuchadnezzar', name: 'Nabucodonosor II', rarity: 'legendary', type: 'archer', tags: ['Arquería', 'Conquista', 'Habilidad'],
+    roles: ['rally', 'open'], seasons: ['kvk3', 'soc'], skill: '5511',
+    why: 'Arquero pensado para rallies (valoración 5/5 en rally y campo abierto, 4/5 en defensa), muy eficaz en Arca de Osiris y KvK.',
+    notes: ['Tiene dos builds: Rally (atacar objetivos y ciudades) y PvP (campo abierto, combina daño de habilidad y estadísticas de arquería).', 'Pareja citada como la mejor: Cyrus el Grande; también YSG para peleas grandes. Evitar a Tomyris.', 'La guía no da orden de habilidades: usa el estándar 5511.'] },
 ];
 
 /* Plantillas genéricas de talentos (74 puntos orientativos a nivel 60).
@@ -262,23 +297,32 @@ DATA.pairings = [
     why: 'Combinación llamada "marcha cebo" en Conquista: Richard aguanta y debilita, Alejandro lidera el daño con alta velocidad de marcha en el mapa.',
     avoid: 'Alejandro necesita tres habilidades al máximo para brillar: no lo uses a medias.' },
   { id: 'p11', stages: ['kvk3', 'soc'], troop: 'infantry', tier: 'meta', mode: 'Campo abierto', primary: 'Guan Yu', secondary: 'Escipión Prime',
-    why: 'Guan Yu silencia y hace daño explosivo (rompe el ciclo de habilidades rival); Escipión añade daño en área sostenido.',
-    avoid: 'La infantería rinde menos que caballería/arquería en Conquista: no la hagas tu única marcha.', verify: true },
-  { id: 'p12', stages: ['kvk3', 'soc'], troop: 'cavalry', tier: 'meta', mode: 'Campo abierto', primary: 'Alejandro Nevsky', secondary: 'Juana de Arco Prime',
-    why: 'Se cita como la pareja de caballería de referencia en campo abierto: buen equilibrio entre daño y aguante. Con William como alternativa.',
-    avoid: 'No ahorres en equipamiento de caballería: depende mucho de las estadísticas.', verify: true },
+    why: 'Guan Yu silencia y hace daño explosivo (rompe el ciclo de habilidades rival); Escipión Prime añade daño sostenido y una marcha de infantería completa que aguanta mejor.',
+    avoid: 'La infantería rinde menos que caballería/arquería en Conquista: no la hagas tu única marcha.' },
+  { id: 'p12', stages: ['kvk3', 'soc'], troop: 'cavalry', tier: 'meta', mode: 'Campo abierto', primary: 'Juana de Arco Prime', secondary: 'Alejandro Nevsky',
+    why: 'Se cita como "pareja perfecta": Juana pone mucho daño directo y Nevsky aporta ciclo de ira y versatilidad en campo abierto. Con Honda Tadakatsu o Mehmed II ganas aguante.',
+    avoid: 'Juana es un cañón de cristal: sin defensa, no la dejes sola en primera línea contra marchas con mucho daño.' },
   { id: 'p13', stages: ['kvk3', 'soc'], troop: 'archer', tier: 'meta', mode: 'Campo abierto', primary: 'Zhuge Liang', secondary: 'Nabucodonosor II',
     why: 'Zhuge genera ira con su árbol de Habilidad para ciclar la activa; Nabucodonosor encaja como secundario de arquería.',
-    avoid: 'No uses un árbol que no genere ira: pierdes el ciclo de la activa.', verify: true },
-  { id: 'p14', stages: ['kvk3', 'soc'], troop: 'mixed', tier: 'meta', mode: 'Campo abierto', primary: 'Boudica Prime', secondary: 'Keira',
-    why: 'Combinación citada para campo abierto: más daño por debilitaciones de habilidad.',
-    avoid: 'Verifica las especialidades de Boudica Prime antes de gastar talentos.', verify: true },
+    avoid: 'No uses un árbol que no genere ira: pierdes el ciclo de la activa. Esta pareja aparece en un listado de la comunidad; otras guías prefieren a Zhuge como secundario.', verify: true },
+  { id: 'p14', stages: ['kvk3', 'soc'], troop: 'archer', tier: 'meta', mode: 'Campo abierto', primary: 'Boudica Prime', secondary: 'Zhuge Liang',
+    why: 'La guía de Zhuge la llama "pareja perfecta": la debilitación de habilidad de Boudica Prime potencia el daño en cadena de Zhuge.',
+    avoid: 'Marcha de arqueros completa: no mezcles tropas.' },
   { id: 'p15', stages: ['kvk3', 'soc'], troop: 'infantry', tier: 'meta', mode: 'Guarnición', primary: 'Gorgo', secondary: 'Tokugawa Ieyasu',
     why: 'Se cita como la mejor guarnición actual: Tokugawa suprime habilidades enemigas y Gorgo ofrece aguante.',
     avoid: 'Si no tienes a ambos, utiliza Charles Martel + Richard I.', verify: true },
   { id: 'p16', stages: ['kvk3'], troop: 'infantry', tier: 'f2p', mode: 'Guarnición / apoyo', primary: 'Charles Martel', secondary: 'Constantino I',
     why: 'Constantino aporta apoyo de infantería con aguante; se alinea con el árbol de Guarnición del principal.',
-    avoid: 'Constantino rinde más como secundario: no lo pongas de principal con pocas esculturas.' }
+    avoid: 'Constantino rinde más como secundario: no lo pongas de principal con pocas esculturas.' },
+  { id: 'p17', stages: ['kvk3', 'soc'], troop: 'archer', tier: 'meta', mode: 'Rally / campo abierto', primary: 'Nabucodonosor II', secondary: 'Cyrus el Grande',
+    why: 'Cyrus se cita como la mejor pareja de Nabucodonosor: dos arqueros de daño que aprovechan la misma rama de arquería. Con YSG funciona bien en peleas grandes.',
+    avoid: 'No lo emparejes con Tomyris: las guías lo desaconsejan.' },
+  { id: 'p18', stages: ['kvk1', 'kvk2'], troop: 'infantry', tier: 'f2p', mode: 'Campo abierto / ataque a ciudades', primary: 'Bjorn Ironside', secondary: 'Sun Tzu',
+    why: 'Dos épicos de infantería: Bjorn genera ira y debilita, Sun Tzu aporta aguante. Es la pareja que más citan las guías para Bjorn y no cuesta cabezas doradas.',
+    avoid: 'No la uses de líder de rally en servidores veteranos; es una pareja de transición.' },
+  { id: 'p19', stages: ['kvk3', 'soc'], troop: 'infantry', tier: 'meta', mode: 'Campo abierto', primary: 'Guan Yu', secondary: 'Liu Che',
+    why: 'Liu Che rinde mejor como secundario (su árbol es débil) y encaja en peleas grandes. Gorgo se cita como su mejor pareja alternativa.',
+    avoid: 'No pongas a Liu Che de principal en guarnición ni rally: no es su rol.' }
 ];
 
 /* ---------- Eventos ---------- */
@@ -548,12 +592,23 @@ function todayKey() {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-/** Requisitos de edificios para subir al CH objetivo. */
+/** Requisitos de edificios para subir al CH objetivo, según DATA.chGuide. */
 function chRequirements(target) {
-  return DATA.buildings
-    .filter((b) => target >= b.from)
-    .map((b) => ({ ...b, level: Math.max(1, target - 1 - b.offset) }))
-    .sort((a, b) => (b.critical - a.critical) || (b.level - a.level));
+  const g = DATA.chGuide[target];
+  if (!g) return { items: [], missing: true, note: '' };
+  const seen = {};
+  g.items.forEach(([id, lvl]) => {
+    const level = lvl || (target - 1);
+    if (!seen[id] || seen[id] < level) seen[id] = level;
+  });
+  const items = Object.keys(seen)
+    .map((id) => {
+      const b = DATA.buildings.find((x) => x.id === id);
+      return b ? { ...b, level: seen[id] } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => (Number(b.critical) - Number(a.critical)) || (b.level - a.level));
+  return { items, missing: false, note: g.note || '' };
 }
 
 /** Convierte '5511' en lista de objetivos por habilidad. */
@@ -677,12 +732,17 @@ const Dashboard = {
       return;
     }
     const target = this.chLevel + 1;
-    const reqs = chRequirements(target);
+    const info = chRequirements(target);
+    if (info.missing) {
+      out.innerHTML = `<div class="callout warn"><strong>CH ${target}:</strong> la guía de alianza aportada no incluye este nivel. Añádelo en <code>DATA.chGuide</code> cuando tengas la captura.</div>`;
+      return;
+    }
+    const reqs = info.items;
     const prog = (Store.get('ch.progress', {})[String(target)]) || {};
     const done = reqs.filter((r) => prog[r.id]).length;
     const pct = reqs.length ? Math.round((done / reqs.length) * 100) : 100;
     const crit = reqs.filter((r) => r.critical && !prog[r.id]);
-    let html = `<p>Para subir a <strong>CH ${target}</strong> necesitas (valores aproximados, confirma en el juego):</p>
+    let html = `<p>Para subir a <strong>CH ${target}</strong> necesitas:</p>
       <div class="progress-wrap"><div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div><span class="small muted">${done}/${reqs.length}</span></div>`;
     if (crit.length) {
       html += `<div class="callout bad"><strong>Cuellos de botella críticos pendientes:</strong> ${crit.map((c) => `${esc(c.name)} ${c.level}`).join(' · ')}</div>`;
@@ -696,6 +756,8 @@ const Dashboard = {
           <span class="small muted" style="display:block">${esc(r.note)}</span></label>
         <span class="lvl">Nv. ${r.level}</span>
       </li>`).join('') + '</ul>';
+    if (info.note) html += `<div class="callout warn">${esc(info.note)}</div>`;
+    html += `<p class="small muted">${esc(DATA.chGuideSource)}</p>`;
     out.innerHTML = html;
   },
   renderDaily() {
