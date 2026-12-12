@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoK · Biblia y Centro de Mando</title>
+  <meta name="description" content="Biblia y Centro de Mando interactivo de Rise of Kingdoms: Ayuntamiento, comandantes, talentos, marchas, eventos, calculadoras y chat con capturas.">
+  <meta name="theme-color" content="#0b0f19">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">☰</button>
+    <div class="brand-mini">⚔️ RoK Command</div>
+    <button class="icon-btn" id="topbar-chat" aria-label="Ir al chat">💬</button>
+  </header>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <div class="brand">
+      <div class="brand-crest">⚜️</div>
+      <div>
+        <div class="brand-title">Rise of Kingdoms</div>
+        <div class="brand-sub">Biblia &amp; Centro de Mando</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-target="dashboard" class="nav-item active"><span>🏰</span> Panel &amp; Ayuntamiento</button>
+      <button data-target="commanders" class="nav-item"><span>🛡️</span> Comandantes &amp; Talentos</button>
+      <button data-target="pairings" class="nav-item"><span>⚔️</span> Marchas &amp; Parejas</button>
+      <button data-target="events" class="nav-item"><span>📅</span> Eventos &amp; ROI</button>
+      <button data-target="calculators" class="nav-item"><span>🧮</span> Calculadoras</button>
+      <button data-target="glossary" class="nav-item"><span>📖</span> Diccionario &amp; Secretos Pro</button>
+      <button data-target="chat" class="nav-item"><span>💬</span> Preguntas &amp; Capturas</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="muted small">Datos orientativos: verifica en el juego, los parches cambian cifras y metas.</div>
+      <button class="btn ghost small" id="btn-export">⬇ Exportar mis datos</button>
+      <label class="btn ghost small file-label">⬆ Importar<input type="file" id="file-import" accept="application/json" hidden></label>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard" aria-labelledby="h-dashboard">
+      <header class="view-head">
+        <h1 id="h-dashboard">Panel de Mando</h1>
+        <p class="lead">Tu progreso, tus cuellos de botella y tu rutina diaria F2P, todo guardado en este navegador.</p>
+      </header>
+
+      <div class="stat-grid" id="stat-grid"></div>
+
+      <div class="two-col">
+        <article class="card">
+          <h2>🏰 Guía de subida de Ayuntamiento (CH 1 → 25)</h2>
+          <div class="field-row">
+            <label for="ch-select">Mi Ayuntamiento actual</label>
+            <select id="ch-select"></select>
+          </div>
+          <div id="ch-output"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>✅ Checklist diario F2P</h2>
+            <button class="btn ghost small" id="daily-reset">Reiniciar</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress"><div class="progress-bar" id="daily-bar"></div></div>
+            <span class="small muted" id="daily-text"></span>
+          </div>
+          <ul class="checklist" id="daily-list"></ul>
+          <p class="small muted">Se reinicia solo cada día nuevo (hora local).</p>
+        </article>
+      </div>
+
+      <article class="card">
+        <h2>🗺️ Hitos del Ayuntamiento</h2>
+        <div class="table-wrap"><table class="table" id="ch-milestones"></table></div>
+      </article>
+    </section>
+
+    <!-- COMMANDERS -->
+    <section class="view" id="view-commanders" aria-labelledby="h-commanders">
+      <header class="view-head">
+        <h1 id="h-commanders">Comandantes &amp; Árboles de Talentos</h1>
+        <p class="lead">Fichas con orden de habilidades, builds de talentos y equipamiento. Pulsa una tarjeta para abrir la ficha.</p>
+      </header>
+      <div class="filters card">
+        <input type="search" id="cmd-search" placeholder="🔎 Buscar comandante…" aria-label="Buscar comandante">
+        <select id="cmd-rarity" aria-label="Rareza">
+          <option value="all">Toda rareza</option>
+          <option value="legendary">Legendario</option>
+          <option value="epic">Épico</option>
+        </select>
+        <select id="cmd-spec" aria-label="Especialidad">
+          <option value="all">Toda especialidad</option>
+          <option value="infantry">Infantería</option>
+          <option value="cavalry">Caballería</option>
+          <option value="archer">Arquería</option>
+          <option value="mixed">Mixto / Liderazgo</option>
+          <option value="gather">Recolección</option>
+        </select>
+        <select id="cmd-season" aria-label="Temporada">
+          <option value="all">Toda temporada</option>
+          <option value="kvk1">KvK 1</option>
+          <option value="kvk2">KvK 2</option>
+          <option value="kvk3">KvK 3</option>
+          <option value="soc">Temporada de Conquista</option>
+        </select>
+        <label class="check-inline"><input type="checkbox" id="cmd-fav"> ⭐ Favoritos</label>
+      </div>
+      <div class="muted small" id="cmd-count"></div>
+      <div class="grid cmd-grid" id="cmd-grid"></div>
+    </section>
+
+    <!-- PAIRINGS -->
+    <section class="view" id="view-pairings" aria-labelledby="h-pairings">
+      <header class="view-head">
+        <h1 id="h-pairings">Constructor de Marchas &amp; Parejas</h1>
+        <p class="lead">Parejas por etapa del juego, separando opciones F2P / bajo coste de las Meta / Ballena, con el porqué de cada sinergia.</p>
+      </header>
+      <div class="filters card">
+        <div class="tabs" id="pair-stage" role="tablist"></div>
+        <select id="pair-troop" aria-label="Tipo de tropa">
+          <option value="all">Todas las tropas</option>
+          <option value="infantry">Infantería</option>
+          <option value="cavalry">Caballería</option>
+          <option value="archer">Arquería</option>
+          <option value="mixed">Mixto</option>
+          <option value="pve">PvE / Bárbaros</option>
+          <option value="gather">Recolección</option>
+        </select>
+        <select id="pair-tier" aria-label="Coste">
+          <option value="all">F2P y Meta</option>
+          <option value="f2p">Solo F2P / Bajo coste</option>
+          <option value="meta">Solo Meta / Ballena</option>
+        </select>
+      </div>
+      <div class="grid pair-grid" id="pair-grid"></div>
+    </section>
+
+    <!-- EVENTS -->
+    <section class="view" id="view-events" aria-labelledby="h-events">
+      <header class="view-head">
+        <h1 id="h-events">Calendario &amp; Guía de Eventos</h1>
+        <p class="lead">Qué hacer, cuándo gastar y qué recompensas priorizar. La mecánica exacta cambia por temporada: contrasta con la pestaña del evento en el juego.</p>
+      </header>
+      <div class="filters card">
+        <input type="search" id="event-search" placeholder="🔎 Buscar evento…" aria-label="Buscar evento">
+        <button class="btn ghost small" id="events-toggle">Expandir / contraer todo</button>
+      </div>
+      <div id="event-list"></div>
+    </section>
+
+    <!-- CALCULATORS -->
+    <section class="view" id="view-calculators" aria-labelledby="h-calc">
+      <header class="view-head">
+        <h1 id="h-calc">Calculadoras de Precisión</h1>
+        <p class="lead">Todo se calcula en tiempo real y se guarda automáticamente. Admite escribir cantidades como <code>1.5m</code>, <code>200k</code> o <code>12500</code>.</p>
+      </header>
+
+      <article class="card" id="calc-rss">
+        <div class="card-head">
+          <h2>🎒 Recursos (RSS) en mochila</h2>
+          <button class="btn ghost small" data-reset="rss">Reiniciar</button>
+        </div>
+        <div id="rss-body"></div>
+        <div id="rss-summary"></div>
+      </article>
+
+      <article class="card" id="calc-speed">
+        <div class="card-head">
+          <h2>⏱️ Aceleradores</h2>
+          <button class="btn ghost small" data-reset="speed">Reiniciar</button>
+        </div>
+        <div class="tabs" id="speed-tabs" role="tablist"></div>
+        <div id="speed-body"></div>
+        <div id="speed-summary"></div>
+      </article>
+
+      <article class="card" id="calc-vip">
+        <div class="card-head">
+          <h2>💎 Gemas &amp; VIP</h2>
+          <button class="btn ghost small" data-reset="vip">Reiniciar</button>
+        </div>
+        <div id="vip-body"></div>
+      </article>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section class="view" id="view-glossary" aria-labelledby="h-glossary">
+      <header class="view-head">
+        <h1 id="h-glossary">Diccionario RoK &amp; Secretos Pro</h1>
+        <p class="lead">Jerga, estructura de cuentas granja y los errores que más cuestan a los jugadores nuevos.</p>
+      </header>
+      <article class="card">
+        <h2>📖 Glosario</h2>
+        <input type="search" id="gloss-search" placeholder="🔎 Buscar término…" aria-label="Buscar término">
+        <dl class="gloss" id="gloss-list"></dl>
+      </article>
+      <div class="two-col">
+        <article class="card" id="farm-guide"></article>
+        <article class="card" id="mistakes"></article>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="view" id="view-chat" aria-labelledby="h-chat">
+      <header class="view-head">
+        <h1 id="h-chat">Preguntas &amp; Capturas</h1>
+        <p class="lead">Pregunta lo que quieras de RoK y adjunta capturas (subir, arrastrar o <kbd>Ctrl</kbd>+<kbd>V</kbd>). Funciona sin clave en modo guía local; con tu API Key de Gemini analiza la imagen de verdad.</p>
+      </header>
+
+      <div class="chat-shell card">
+        <div class="chat-top">
+          <span class="badge mode" id="chat-mode">Modo guía local</span>
+          <div class="chat-actions">
+            <button class="btn ghost small" id="chat-clear">🗑 Limpiar chat</button>
+          </div>
+        </div>
+
+        <details class="api-box" id="api-box">
+          <summary>⚙️ Configuración de API (opcional)</summary>
+          <div class="api-grid">
+            <label>API Key de Gemini
+              <input type="password" id="api-key" placeholder="Pega tu clave (queda solo en este navegador)" autocomplete="off" spellcheck="false">
+            </label>
+            <label>Modelo
+              <input type="text" id="api-model" list="model-list" value="gemini-2.5-flash" spellcheck="false">
+              <datalist id="model-list">
+                <option value="gemini-2.5-flash"></option>
+                <option value="gemini-2.5-pro"></option>
+                <option value="gemini-2.5-flash-lite"></option>
+                <option value="gemini-2.0-flash"></option>
+              </datalist>
+            </label>
+          </div>
+          <div class="api-actions">
+            <button class="btn small" id="api-save">Guardar</button>
+            <button class="btn ghost small" id="api-clear">Borrar clave</button>
+            <a class="small" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Obtener clave en Google AI Studio ↗</a>
+          </div>
+          <p class="small muted">La clave se guarda en <code>localStorage</code> de este navegador y nunca está en el código. Con clave activa, el texto y las imágenes se envían a la API de Google. Usa una clave con límites de cuota y no la compartas en equipos ajenos.</p>
+        </details>
+
+        <div class="quick" id="quick-questions"></div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+
+        <div class="composer" id="composer">
+          <div class="attach-preview" id="attach-preview" hidden>
+            <img id="attach-img" alt="Vista previa de la captura">
+            <div class="attach-meta"><span id="attach-name" class="small"></span>
+              <button class="btn ghost small" id="attach-remove" type="button">✕ Quitar</button></div>
+          </div>
+          <div class="composer-row">
+            <label class="icon-btn attach-btn" title="Adjuntar captura" aria-label="Adjuntar captura">📎
+              <input type="file" id="chat-file" accept="image/png,image/jpeg,image/webp" hidden>
+            </label>
+            <textarea id="chat-input" rows="1" placeholder="Escribe tu duda… (Enter envía, Shift+Enter salto de línea)"></textarea>
+            <button class="btn" id="chat-send">Enviar</button>
+          </div>
+          <div class="small muted drop-hint">Arrastra una imagen aquí o pégala con Ctrl+V. Formatos: PNG, JPG, WebP.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close icon-btn" id="modal-close" aria-label="Cerrar">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
