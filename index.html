@@ -8,9 +8,7 @@
   <meta name="description" content="Biblia y Centro de Mando interactivo de Rise of Kingdoms: Ayuntamiento, comandantes, talentos, marchas, eventos, calculadoras y chat con capturas.">
   <meta name="theme-color" content="#0b0f19">
   <script>try{var t=JSON.parse(localStorage.getItem("rokbible.v1.theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -33,6 +31,7 @@
     <nav class="nav" id="nav">
       <button data-target="dashboard" class="nav-item active"><span>🏰</span> Panel &amp; Ayuntamiento</button>
       <button data-target="commanders" class="nav-item"><span>🛡️</span> Comandantes &amp; Talentos</button>
+      <button data-target="account" class="nav-item"><span>👤</span> Mi cuenta</button>
       <button data-target="pairings" class="nav-item"><span>⚔️</span> Marchas &amp; Parejas</button>
       <button data-target="events" class="nav-item"><span>📅</span> Eventos &amp; ROI</button>
       <button data-target="calculators" class="nav-item"><span>🧮</span> Calculadoras</button>
@@ -120,6 +119,20 @@
       </div>
       <div class="muted small" id="cmd-count"></div>
       <div class="grid cmd-grid" id="cmd-grid"></div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="view" id="view-account" aria-labelledby="h-account">
+      <header class="view-head">
+        <h1 id="h-account">Mi cuenta</h1>
+        <p class="lead">Marca los comandantes que tienes y apunta nivel, estrellas y habilidades. La barra compara tus habilidades con el orden recomendado de cada ficha. Todo queda guardado en este navegador.</p>
+      </header>
+      <div class="stat-grid" id="acc-stats"></div>
+      <div class="filters card">
+        <input type="search" id="acc-search" placeholder="🔎 Buscar comandante…" aria-label="Buscar comandante">
+        <label class="check-inline"><input type="checkbox" id="acc-owned"> Solo los que tengo</label>
+      </div>
+      <div class="acc-list" id="acc-list"></div>
     </section>
 
     <!-- PAIRINGS -->
@@ -212,6 +225,15 @@
         <div id="plan-result"></div>
       </article>
 
+      <article class="card" id="calc-troops">
+        <div class="card-head">
+          <h2>🛡️ Entrenamiento de tropas</h2>
+          <button class="btn ghost small" data-reset="troops">Reiniciar</button>
+        </div>
+        <p class="small muted">Compara el coste de un entrenamiento o mejora con tus recursos y aceleradores de las calculadoras de arriba.</p>
+        <div id="troops-body"></div>
+      </article>
+
       <article class="card" id="calc-vip">
         <div class="card-head">
           <h2>💎 Gemas &amp; VIP</h2>
@@ -274,7 +296,7 @@
             <button class="btn ghost small" id="api-clear">Borrar clave</button>
             <a class="small" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Obtener clave en Google AI Studio ↗</a>
           </div>
-          <label class="check-inline small"><input type="checkbox" id="api-ctx" checked> Compartir mi progreso (CH y comandantes favoritos) con la IA para respuestas más personalizadas</label>
+          <label class="check-inline small"><input type="checkbox" id="api-ctx" checked> Compartir mi progreso (CH, favoritos y comandantes que tengo) con la IA para respuestas más personalizadas</label>
           <p class="small muted">La clave se guarda en <code>localStorage</code> de este navegador y nunca está en el código. Con clave activa, el texto y las imágenes se envían a la API de Google. Usa una clave con límites de cuota y no la compartas en equipos ajenos.</p>
         </details>
 

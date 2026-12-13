@@ -418,3 +418,24 @@ ul.plain li { margin-bottom: .25rem; }
 [data-theme="light"] .callout { background: rgba(245, 158, 11, .12); }
 [data-theme="light"] .callout.good { background: rgba(4, 120, 87, .1); }
 [data-theme="light"] .callout.bad { background: rgba(185, 28, 28, .09); }
+
+/* ---------- Mi cuenta, árboles, fuentes de eventos ---------- */
+.acc-list { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.acc-card { background: var(--glass); border: 1px solid rgba(255, 255, 255, .08); border-left: 4px solid var(--muted); border-radius: var(--radius); padding: .8rem .95rem; }
+.acc-card.owned { border-color: var(--line); border-left-color: var(--gold); }
+.acc-card.t-infantry.owned { border-left-color: var(--inf); }
+.acc-card.t-cavalry.owned { border-left-color: var(--cav); }
+.acc-card.t-archer.owned { border-left-color: var(--arc); }
+.acc-card.t-mixed.owned { border-left-color: var(--lead); }
+.acc-card.t-gather.owned { border-left-color: var(--gather); }
+.acc-head { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.acc-head .btn { margin-left: auto; }
+.acc-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin: .7rem 0; }
+.acc-fields label { display: grid; gap: .2rem; font-size: .8rem; color: var(--muted); }
+.acc-fields input, .acc-fields select { width: 100%; }
+.acc-next { margin: .2rem 0 0; }
+details.tree { border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; padding: .4rem .8rem; margin: .5rem 0; background: rgba(255, 255, 255, .03); }
+details.tree summary { cursor: pointer; font-family: var(--font-ui); font-weight: 600; color: var(--gold); }
+details.tree h4 { margin: .6rem 0 .2rem; }
+.event .body a, #calc-vip a, .modal-box a { color: var(--gold); }
+@media (max-width: 520px) { .acc-fields { grid-template-columns: repeat(2, 1fr); } .acc-list { grid-template-columns: 1fr; } }

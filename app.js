@@ -348,58 +348,143 @@ DATA.pairings = [
     avoid: 'No pongas a Liu Che de principal en guarnición ni rally: no es su rol.' }
 ];
 
+/* ---------- Guía por árbol de talentos (fuente: AllClash; nombres de nodos en inglés) ---------- */
+DATA.treeByTag = {
+  'Infantería': 'infantry', 'Caballería': 'cavalry', 'Arquería': 'archer', 'Liderazgo': 'leadership', 'Integración': 'integration',
+  'Conquista': 'conquering', 'Guarnición': 'garrison', 'Recolección': 'gathering', 'Pacificación': 'peacekeeping',
+  'Versatilidad': 'versatility', 'Ataque': 'attack', 'Defensa': 'defense', 'Movilidad': 'mobility', 'Habilidad': 'skill', 'Apoyo': 'support'
+};
+DATA.talentTreesSource = ['AllClash: talentos imprescindibles e inútiles', 'https://www.allclash.com/talent-tree-guide-must-have-talents-useless-talents/'];
+DATA.talentTrees = {
+  infantry: { name: 'Infantería',
+    must: ['Call of the Pack y Double-Headed Axe: el camino más rápido hasta Hold the Line.', 'Undying Fury: aporta ira.'],
+    ok: ['Iron Spear y Snare of Thorns son flojos, pero hacen falta para llegar a Elite Soldiers (bono permanente a las tropas).', 'Strong of Body.'],
+    avoid: ['Fleet of Foot: poco valor.'],
+    note: 'La guía indica que quizá no merezca la pena llenar todo el árbol.' },
+  cavalry: { name: 'Caballería',
+    must: ['Emblazoned Shield primero: reduce el daño de habilidades que recibes.', 'Equestrian Excellence si cazas en campo abierto.', 'Dragon Saber: bono plano al daño de las tropas.', 'Undying Fury: aporta ira.'],
+    ok: ['Halberd: necesario para llegar a Disarm.'],
+    avoid: ['Correr a Rallying Cry: solo da un 15% de daño durante unos 10 segundos.'], note: '' },
+  archer: { name: 'Arquería',
+    must: ['Venomous Sting primero: daño plano de habilidad y algo de velocidad de marcha.', 'Phoenix Tail Arrow, Whistling Arrows y Razor Sharp (ira extra), si tu ejército es solo de arqueros.'],
+    ok: ['Sin ejército 100% arquero, solo Razor Sharp, Venomous Sting, Arrows Nocked y Rapid Fire dan su bono completo: reparte ahí los puntos que sobren.'],
+    avoid: ['Full Quiver: la guía lo pone por debajo de Razor Sharp.'], note: '' },
+  leadership: { name: 'Liderazgo',
+    must: ['Hidden Wrath primero.', 'Strategic Prowess: fuerte reducción de daño.', 'Close Formation: ataque extra.'],
+    ok: ['Fresh Recruits y Steely Soul ayudan por el camino.', 'Name of the King si lideras rallies; si no, Armed To The Teeth o Armored To The Teeth.'],
+    avoid: [], note: '' },
+  integration: { name: 'Integración',
+    must: [],
+    ok: ['Solo interesan la velocidad de marcha y la capacidad de carga para recolectar.'],
+    avoid: ['Ares’ Blessing como talento máximo.'], note: 'El autor de la guía no es partidario de este árbol.' },
+  conquering: { name: 'Conquista',
+    must: ['Entrenched lo antes posible, pasando por Buckler Shield y Moment of Triumph.'],
+    ok: ['Marionette y Signal Fire.', 'Tear of Blessing hace falta para Meteor Shower, que se coge el último.'],
+    avoid: ['Thoroughbreds y Well Provisioned (talentos laterales): no merecen los puntos.'], note: '' },
+  garrison: { name: 'Guarnición',
+    must: ['Impregnable y Nowhere To Turn (ira): según la guía, de los 4 talentos que valen la pena para defender la ciudad, estos son los dos que nombra.'],
+    ok: [],
+    avoid: ['Kings Guard, Know The Enemy (solo si te rodean), City Guardian, Adamantine Walls y Divine Favor: aportan muy poco.'], note: '' },
+  gathering: { name: 'Recolección',
+    must: ['Orden: Gathering Mastery del recurso, The More The Better, Armed Convoy (obligatorio), Superior Tools (la mayor velocidad de recolección) y Modified Axle (capacidad de carga).'],
+    ok: ['Los comandantes de nivel alto pueden añadir velocidad de marcha.'],
+    avoid: [], note: 'La guía aconseja no subir un recolector más allá del nivel 37.' },
+  peacekeeping: { name: 'Pacificación',
+    must: ['Insights: reduce el AP que cuestan los bárbaros.', 'Trophy Hunter: paquetes de recursos.', 'Thoroughbreds.'],
+    ok: ['Dos opciones: llenar el árbol, o coger solo Thoroughbreds y mandar el resto de puntos a Habilidad o Apoyo.'],
+    avoid: [], note: '' },
+  versatility: { name: 'Versatilidad',
+    must: [], ok: [], avoid: ['El autor lo considera el peor árbol y recomienda ignorarlo.'], note: '' },
+  attack: { name: 'Ataque',
+    must: ['Burning Blood primero, luego Effortless.', 'Armored Joints y Unyielding: buena reducción de daño.'],
+    ok: ['Martial Mastery, para comandantes cuya habilidad principal no hace daño directo (por ejemplo, Escipión).', 'Fight To The Death solo si te rodean.'],
+    avoid: ['Victory Charge: la ventana del bono es muy corta.', 'Last Stance: bloquea la generación de ira 2 segundos a cambio de un 10% de daño.'], note: '' },
+  defense: { name: 'Defensa',
+    must: ['Según la guía, todos los talentos son útiles. Empieza por Burning Blood y Testudo Formation.', 'Después Medicinal Supplies, Spiked Armor y No Weakness.'],
+    ok: ['Desperate Elegy combina con Medicinal Supplies.', 'Loose Formation y Balance.'],
+    avoid: [], note: '' },
+  mobility: { name: 'Movilidad',
+    must: ['Solo importa la velocidad de marcha: Lightning Charge, y quizá Hasty Departure.', 'Para ejércitos de caza: Lightning Charge, Saving Cross, Vortex, Spiked Armor, Hasty Departure y Swiftness, en ese orden.'],
+    ok: ['Alacrity, contra efectos que ralentizan.'],
+    avoid: ['Triumphant March, aunque haga falta para llegar a Time Management.'], note: '' },
+  skill: { name: 'Habilidad',
+    must: ['Es el mejor árbol según la guía. Empieza por Burning Blood y sigue con All For One hasta Rejuvenate (60 de ira cada vez que tu comandante o el secundario usa una habilidad).', 'Después Heraldic Shield y Tactical Mastery, y por último Feral Nature (más ira).'],
+    ok: ['Clarity, según la situación.', 'Latent Power y Naked Rage: pueden desperdiciarse si el secundario no hace daño directo.'],
+    avoid: [], note: '' },
+  support: { name: 'Apoyo',
+    must: ['Burning Blood, Hasty Departure y Rejuvenate.'],
+    ok: ['Loose Formation.', 'Lohar recibe curación extra de este árbol.'],
+    avoid: ['Los talentos del final: no merecen los puntos.'], note: '' }
+};
+
 /* ---------- Eventos ---------- */
 DATA.events = [
-  { id: 'mtg', name: 'Más que Gemas (MTG)', icon: '💎', freq: 'Evento de gasto de gemas; las fechas varían por reino.',
-    summary: 'Recompensa gastar gemas en objetos del juego. Para F2P/low spender la clave es no gastar gemas solo por la recompensa del evento.',
-    steps: ['Mira en la pestaña del evento cuántas gemas dan cada hito y a qué objetos aplica el gasto.', 'Decide antes del evento si vas a gastar gemas en algo útil de todas formas (aceleradores, cabezas doradas, ofertas).', 'Si el gasto coincide con tu plan, sube hitos baratos; si no, ignora el evento.'],
-    f2p: ['Los primeros hitos suelen ser los de mejor retorno por gema.', 'No gastes gemas "para llegar" a un hito alto.'],
-    gems: ['Solo gasta gemas que ya tenías destinadas a algo concreto.', 'Prioriza gemas en aceleradores/ofertas antes que en objetos sin impacto.'],
-    speed: ['No vale gastar aceleradores en este evento: no puntúan.'],
-    shop: ['Elige recompensas por su uso real: aceleradores > recursos si tu cola está limitada.'] },
-  { id: 'wheel', name: 'Rueda de la Fortuna', icon: '🎡', freq: 'Evento recurrente; la gratuita se renueva a diario.',
-    summary: 'Tiradas de ruleta con premios que pueden incluir cabezas doradas, aceleradores y recursos.',
-    steps: ['Usa siempre la tirada diaria gratuita.', 'Guarda los intentos de pago y valora si la tirada con gemas tiene premio mayor.', 'Revisa qué recompensas están marcadas como mejores en el evento.'],
-    f2p: ['La tirada gratuita es obligatoria; las de pago, solo si las gemas sobran.'],
-    gems: ['Valora el valor esperado antes de gastar: no es una inversión segura.', 'Prioriza gemas en aceleradores antes que en ruletas.'],
-    speed: ['Los aceleradores no aplican.'],
-    shop: ['Si hay tienda asociada, compra primero lo que sube comandantes que ya usas.'] },
-  { id: 'mge', name: 'El Gobernador Más Poderoso (MGE)', icon: '🏆', freq: 'Evento periódico por reino; en general cada pocas semanas.',
-    summary: 'Competición de puntos por ranking. Los mejores puestos ganan esculturas del comandante del evento.',
-    steps: ['Elige el comandante del evento que realmente vas a usar.', 'Planifica fases: construcción, investigación, entrenamiento, bajas y poder, según el calendario del evento.', 'Reserva aceleradores y recursos antes de que empiece.'],
-    f2p: ['Si no puedes competir arriba, apunta a los hitos de participación y descarta el resto.', 'Solo vale la pena si el comandante es parte de tu plan.'],
-    gems: ['Para low spender: gasta gemas únicamente si aseguras puesto alto.', 'No uses gemas para aceleradores que ya tengas.'],
-    speed: ['Guarda aceleradores y recursos con una semana de antelación para tareas de construcción, investigación y entrenamiento.'],
-    shop: ['Primero esculturas del comandante, luego aceleradores y recursos.'] },
-  { id: 'karuak', name: 'Crisol de Karuak (Ceremonia de Karuak)', icon: '🔥', freq: 'Evento de alianza; frecuencia según reino.',
-    summary: 'Evento de alianza en el que las marchas y las tareas de grupo puntúan para recompensas.',
-    steps: ['Coordina con la alianza tareas y horarios.', 'Participa en las fases con las marchas que sí tienes.', 'Reclama recompensas por hitos acumulados.'],
-    f2p: ['Participa en hitos personales aunque no compitas por el ranking.'],
-    gems: ['No lo necesitas para progresar: no gastes gemas aquí.'],
-    speed: ['Normalmente no aplican.'],
-    shop: ['Prioriza recursos y objetos que uses de inmediato.'] },
-  { id: 'ark', name: 'Arca de Osiris', icon: '⚱️', freq: 'Evento entre reinos; calendario por temporada.',
-    summary: 'Combate organizado entre reinos por el control del Arca. Premia la coordinación y la participación.',
-    steps: ['Lleva marcha de caballería rápida y recursos de curación.', 'Sigue las órdenes de tu alianza en objetivos y tiempos.', 'Mantén hospitales al día para sobrevivir al desgaste.'],
-    f2p: ['Si no eres combatiente, aporta como transporte o curador y reclama la recompensa de participación.'],
-    gems: ['No gastes gemas en este evento salvo en ofertas que ya fueran tu plan.'],
-    speed: ['Guarda aceleradores de curación para tras la batalla.'],
-    shop: ['Compra lo que reduce el daño o acelera marchas si participas de verdad.'] },
-  { id: 'ceroli', name: 'Crisis de Ceroli', icon: '⚔️', freq: 'Evento recurrente con tareas de combate.',
-    summary: 'Tareas de PvE en grupo con puntos y recompensas.',
-    steps: ['Revisa las tareas del evento.', 'Usa tu mejor marcha de PvE.', 'Reclama los hitos.'],
-    f2p: ['Prioriza tareas gratuitas y no malgastes AP.'],
-    gems: ['No gastes gemas aquí.'],
-    speed: ['No aplican.'],
-    shop: ['Prioriza lo útil para tu progresión.'] },
-  { id: 'ian', name: 'Baladas de Ian', icon: '🎶', freq: 'Evento de tareas.',
-    summary: 'Tareas con recompensas por hitos; suele premiar actividad regular.',
-    steps: ['Mira las tareas del evento y completa las gratuitas.', 'Reclama cada hito.'],
-    f2p: ['Haz solo las tareas que ya estás haciendo.'],
-    gems: ['Sin gasto de gemas.'],
-    speed: ['No aplican.'],
-    shop: ['Elige lo que acelere tus colas.'] },
-  { id: 'kvk', name: 'KvK (Kingdom vs Kingdom)', icon: '🌍', freq: 'Temporada larga contra otros reinos; consulta el calendario de tu reino.',
+  { id: 'mtg', name: 'Más que Gemas (MTG)', icon: '💎',
+    freq: 'Dura 2 días y se repite cada 2-3 meses, sin calendario fijo: confirma la fecha en tu reino.',
+    summary: 'Evento de gasto de gemas: cada hito desbloquea recompensas. Con unas 25.000 gemas al día se desbloquean todas (50.000 en los 2 días).',
+    steps: ['Ahorra gemas antes de que empiece y canjea los códigos de regalo que tengas.',
+      'Orden de gasto que recomiendan las guías: Libros del Pacto si tu Ayuntamiento aún no está a 25, después VIP 14 y por último Rueda de la Fortuna, tienda VIP o mensajero.',
+      'Medida de referencia: 50.000 gemas en VIP y tienda VIP equivalen a unas 26 esculturas universales doradas.'],
+    f2p: ['Si tu VIP está por debajo de 6, no esperes al evento para subirlo.', 'Mira en la pestaña del evento qué hitos te interesan: no gastes gemas solo por llegar a uno.'],
+    gems: ['Gasta solo gemas que ya tenías pensadas para algo útil (VIP, esculturas, Ayuntamiento).'],
+    speed: ['Los aceleradores no puntúan en este evento.'],
+    shop: ['Esculturas universales y VIP antes que objetos sin impacto en tu progreso.'],
+    src: [['Riseofkingdomsguides: Más que Gemas', 'https://riseofkingdomsguides.com/more-than-gems-event-guide/'], ['Heaven Guardian: Más que Gemas', 'https://heaven-guardian.com/rise-of-kingdoms-dominate-more-than-gems-event/'], ['AppGamer: Más que Gemas', 'https://www.appgamer.com/rise-of-kingdoms/strategy-guide/more-than-gems']] },
+  { id: 'wheel', name: 'Rueda de la Fortuna', icon: '🎡',
+    freq: 'Cada pocas semanas (hasta 6 por ciclo); las ruedas de comandante, cada 56 días. Confirma en tu reino.',
+    summary: 'Tiradas de ruleta con premios que incluyen esculturas de comandante. Tiene un cofre de hitos que depende de cuántas tiradas hagas.',
+    steps: ['Tienes 1 tirada gratis al empezar el evento: úsala siempre.', 'Las guías recomiendan centrarte en las primeras 10 tiradas.', 'El cofre de hitos cuenta las tiradas totales y no se reinicia cada día.'],
+    f2p: ['Haz la tirada gratis y valora el resto solo si te sobran gemas.'],
+    gems: ['No he podido confirmar el precio de las tiradas con las guías: míralo en la pestaña del evento antes de gastar.'],
+    speed: [],
+    shop: [],
+    src: [['Riseofkingdomsguides: calendario y orden', 'https://riseofkingdomsguides.com/wheel-of-fortune-guide-in-rise-of-kingdoms/'], ['AppGamer: Rueda de la Fortuna', 'https://www.appgamer.com/rise-of-kingdoms/strategy-guide/wheel-of-fortune']] },
+  { id: 'mge', name: 'El Gobernador Más Poderoso (MGE)', icon: '🏆',
+    freq: 'Periódico y distinto en cada reino: confirma el calendario del tuyo.',
+    summary: 'Competición de puntos en 6 etapas (Entrenamiento, Bárbaros, Recolección, Poder, Bajas y Sprint final de 48 h). Al terminar se elige la escultura de 1 de 3 comandantes legendarios.',
+    steps: ['Mejorar tropas de T4 a T5 es lo que más puntos da por acelerador.', 'Activa la reserva de tropas 7 días antes de empezar.', 'Manda a Juana de Arco o a Sarka a recolectar oro 2-3 días antes de la etapa de recolección.'],
+    f2p: ['Si no tienes T5, las guías aconsejan saltarse el evento.', 'Si eres F2P, prepárate con 3 meses o más de aceleradores guardados.'],
+    gems: ['Solo si con ellas aseguras un puesto alto; de lo contrario no las gastes aquí.'],
+    speed: ['Guarda aceleradores de entrenamiento y construcción para las etapas que puntúan por ellos.'],
+    shop: ['Esculturas del comandante elegido antes que nada.'],
+    src: [['Riseofkingdomsguides: MGE', 'https://riseofkingdomsguides.com/the-mightiest-governor-event/'], ['AppGamer: cómo maximizar puntos', 'https://www.appgamer.com/rise-of-kingdoms/strategy-guide/how-to-max-your-points-in-the-mightiest-governor']] },
+  { id: 'karuak', name: 'Ceremonia de Karuak', icon: '🔥',
+    freq: 'Dura 3 días.',
+    summary: 'Evento PvE por niveles: cada nivel cuesta 100 puntos de acción (AP), hay 50 niveles por dificultad y un jefe cada 5 niveles. Empieza en Fácil.',
+    steps: ['Juega primero la dificultad Fácil.', 'Planifica tu AP: cada nivel gasta 100.', 'Reclama los premios de cada jefe.'],
+    f2p: ['Usa el comandante que menos AP gaste.', 'Recupera AP con los objetos que ya tengas antes de gastar gemas.'],
+    gems: ['No compres AP con gemas solo por este evento.'],
+    speed: [],
+    shop: ['Las recompensas incluyen gemas, tomos, aceleradores y cofres de recursos.'],
+    src: [['AppGamer: Ceremonia de Karuak', 'https://www.appgamer.com/rise-of-kingdoms/strategy-guide/the-karuak-ceremony']] },
+  { id: 'ark', name: 'Arca de Osiris', icon: '⚱️',
+    freq: 'Evento de alianzas: participan las 20 mejores alianzas, con 30 jugadores cada una.',
+    summary: 'Dos bandos, Seth e Iset, se disputan el Arca. Fases: preparación, tres periodos de combate y la aparición del Arca. La puntuación depende de lo que consigas en el mapa.',
+    steps: ['Para entrar: tropas en la ciudad, ninguna herida y sin Frenesí de guerra activo.', 'Sigue las órdenes de tu alianza durante cada fase.', 'Consulta la tabla de puntos de la pestaña del evento.'],
+    f2p: ['Si no estás entre los 30 elegidos, ayuda a tu alianza con información y logística.'],
+    gems: [],
+    speed: ['Guarda aceleradores de curación para después del combate.'],
+    shop: ['No he encontrado las recompensas detalladas en las guías: míralas en la pestaña del evento.'],
+    src: [['AppGamer: Arca de Osiris', 'https://www.appgamer.com/rise-of-kingdoms/strategy-guide/ark-of-osiris'], ['Theria Games: Arca de Osiris', 'https://theriagames.com/rise-of-kingdoms/guides/ark-of-osiris']] },
+  { id: 'ceroli', name: 'Crisis de Ceroli', icon: '⚔️',
+    freq: 'Evento recurrente, añadido en la actualización 1.0.25.',
+    summary: 'PvE en equipo de 4 jugadores contra una horda de bárbaros. Las dificultades van de Fácil a Infierno y hay 10 oportunidades de recompensa.',
+    steps: ['Forma equipo de 4 antes de empezar.', 'Empieza por una dificultad que tu equipo pueda completar.', 'Las guías recomiendan caballería, como Cao Cao o Minamoto.'],
+    f2p: ['Completa las dificultades bajas antes de intentar las altas.'],
+    gems: [],
+    speed: [],
+    shop: [],
+    src: [['AppGamer: Crisis de Ceroli', 'https://www.appgamer.com/rise-of-kingdoms/strategy-guide/ceroli-crisis'], ['Riseofkingdomsguides: Ceroli', 'https://riseofkingdomsguides.com/rise-of-kingdoms-ceroli-crisis-guide/']] },
+  { id: 'ian', name: 'Baladas de Ian', icon: '🎶',
+    freq: 'Evento recurrente.',
+    summary: 'Incursión contra 3 jefes (Kikkara, Mokka y Papakura) con un solo ejército. Hay 5 dificultades y el daño se acumula entre intentos. Hay un cofre con planos y materiales de equipo, una vez por gobernador.',
+    steps: ['Usa un único ejército en la incursión.', 'Acumula daño en cada intento.', 'Reclama el cofre de planos y materiales.'],
+    f2p: ['Es una de las fuentes de materiales de equipo sin gastar gemas.'],
+    gems: [],
+    speed: [],
+    shop: ['Planos y materiales de equipo.'],
+    src: [['Riseofkingdomsguides: Baladas de Ian', 'https://riseofkingdomsguides.com/step-by-step-ians-ballads-guide-rok/'], ['AppGamer: Baladas de Ian', 'https://www.appgamer.com/rise-of-kingdoms/strategy-guide/ians-ballads']] },
+  { id: 'kvk', name: 'KvK (Kingdom vs Kingdom)', icon: '🌍', unverified: true, freq: 'Temporada larga contra otros reinos; consulta el calendario de tu reino.',
     summary: 'Cuatro fases con prioridades distintas. Un buen plan de aceleradores y tropas marca la diferencia.',
     steps: ['Merodeadores: farmea merodeadores y recoge recompensas.', 'Entrenamiento: entrena y mejora tropas con aceleradores guardados.', 'Fortalezas: apoya a tu alianza y toma estructuras con tus marchas.', 'Guerra: mantén hospitales, usa marchas rápidas y no regales tropas.'],
     f2p: ['Guarda aceleradores de entrenamiento, curación y construcción para fases clave.', 'Mantén el escudo cuando no puedas defender.'],
@@ -471,14 +556,22 @@ DATA.quickQuestions = [
   '¿Qué debo revisar en una captura de informe de batalla?'
 ];
 
-/* ---------- VIP (valores APROXIMADOS: sustitúyelos por los de tu pantalla VIP) ---------- */
+/* ---------- VIP (puntos ACUMULADOS desde 0 hasta cada nivel; 4 guías coinciden) ---------- */
 DATA.vip = [
-  { level: 5,  points: 1500 }, { level: 6,  points: 3000 }, { level: 7,  points: 6000 },
-  { level: 8,  points: 10000 }, { level: 9,  points: 20000 }, { level: 10, points: 40000 },
-  { level: 11, points: 80000 }, { level: 12, points: 150000 }, { level: 13, points: 300000 },
-  { level: 14, points: 500000 }
+  { level: 1, points: 200 }, { level: 2, points: 400 }, { level: 3, points: 1200 }, { level: 4, points: 3500 }, { level: 5, points: 6000 }, { level: 6, points: 11500 }, { level: 7, points: 17500 }, { level: 8, points: 35000 }, { level: 9, points: 75000 }, { level: 10, points: 150000 }, { level: 11, points: 250000 }, { level: 12, points: 350000 }, { level: 13, points: 500000 }, { level: 14, points: 750000 }, { level: 15, points: 1000000 }, { level: 16, points: 1500000 }, { level: 17, points: 2500000 }, { level: 18, points: 4000000 }
 ];
 DATA.vipKeyLevels = [6, 10, 12, 14];
+DATA.vipNotes = {
+  6: 'Segunda cola de construcción permanente.',
+  10: 'Escultura universal legendaria cada día y +15% de velocidad de construcción/entrenamiento.',
+  12: '+5% de ataque y defensa de tropas.',
+  14: '3 esculturas universales legendarias al día y +5% de ataque, defensa, salud y capacidad.'
+};
+DATA.vipSources = [
+  ['Heaven Guardian', 'https://heaven-guardian.com/rise-of-kingdoms-vip-guide-level-up-fast-get-rewards/'],
+  ['TopUpLive', 'https://www.topuplive.com/news/rise-of-kingdoms-vip-guide.html'],
+  ['Riseofkingdomsguides', 'https://riseofkingdomsguides.com/vip-guide/']
+];
 
 /* ---------- Objetos de mochila ---------- */
 DATA.rssPacks = [1000, 10000, 50000, 150000, 500000, 1500000, 5000000];
@@ -689,7 +782,7 @@ const Modal = {
 
 /* ---------- Router / navegación ---------- */
 const Router = {
-  views: ['dashboard', 'commanders', 'pairings', 'events', 'calculators', 'glossary', 'chat'],
+  views: ['dashboard', 'commanders', 'account', 'pairings', 'events', 'calculators', 'glossary', 'chat'],
   init() {
     $$('.nav-item').forEach((b) => b.addEventListener('click', () => this.go(b.dataset.target)));
     $('#topbar-chat').addEventListener('click', () => this.go('chat'));
@@ -828,6 +921,7 @@ const Dashboard = {
       ['🏰 Ayuntamiento', 'CH ' + this.chLevel],
       ['✅ Rutina de hoy', Math.round((done / DATA.daily.length) * 100) + '%'],
       ['⭐ Comandantes favoritos', favs],
+      ['🛡️ Comandantes que tengo', Account.ownedCount()],
       ['💬 Chat', hasKey ? 'IA con visión' : 'Guía local']
     ].map(([l, n]) => `<div class="stat"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div></div>`).join('');
   },
@@ -974,6 +1068,24 @@ const Commanders = {
       pairs.length ? 'Parejas: ' + pairs.join('; ') : ''
     ].filter(Boolean).join('\n');
   },
+  treeDetails(c) {
+    const ids = [...new Set(c.tags.map((t) => DATA.treeByTag[t]).filter(Boolean))];
+    if (!ids.length) return '';
+    const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('');
+    const blocks = ids.map((id, i) => {
+      const t = DATA.talentTrees[id];
+      const none = !t.must.length && !t.ok.length && !t.avoid.length;
+      return `<details class="tree" ${i === 0 ? 'open' : ''}><summary>${esc(t.name)}</summary>
+        ${t.must.length ? `<h4>★ Prioriza</h4><ul class="plain">${li(t.must)}</ul>` : ''}
+        ${t.ok.length ? `<h4>Útil o según el caso</h4><ul class="plain">${li(t.ok)}</ul>` : ''}
+        ${t.avoid.length ? `<h4>✖ Evita</h4><ul class="plain">${li(t.avoid)}</ul>` : ''}
+        ${none ? '<p class="small muted">Sin recomendaciones en la guía.</p>' : ''}
+        ${t.note ? `<p class="small muted">${esc(t.note)}</p>` : ''}</details>`;
+    }).join('');
+    const [sl, su] = DATA.talentTreesSource;
+    return `<h2>Guía de cada árbol</h2>
+      <p class="small muted">Nodos en inglés, como aparecen en el juego. Fuente: <a href="${esc(su)}" target="_blank" rel="noopener noreferrer">${esc(sl)}</a>. La guía no publica cuántos puntos lleva cada nodo.</p>${blocks}`;
+  },
   open(id) {
     const c = DATA.commanders.find((x) => x.id === id);
     if (!c) return;
@@ -1007,6 +1119,8 @@ const Commanders = {
 
       ${(DATA.commanderNodes[c.id] || []).length ? `<h2>Nodos concretos citados por las guías</h2><ul class="plain">${DATA.commanderNodes[c.id].map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p class="small muted">Nombres tal como los citan las guías en inglés; en tu cliente pueden variar.</p>` : ''}
 
+      ${this.treeDetails(c)}
+
       <h2>Prioridad de equipamiento</h2>
       <div class="gear-grid">
         <div><h3>💚 Set económico / F2P</h3><ul class="plain">${gear.f2p.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
@@ -1017,6 +1131,122 @@ const Commanders = {
       ${related.length ? `<h2>Parejas donde aparece</h2><ul class="plain">${related.map((p) => `<li><strong>${esc(p.primary)} + ${esc(p.secondary)}</strong> (${p.tier === 'f2p' ? 'F2P' : 'Meta'}, ${esc(p.mode)})</li>`).join('')}</ul>` : ''}
     `;
     Modal.open(html, 't-' + c.type);
+  }
+};
+
+/* ---------- Mi cuenta ---------- */
+const Account = {
+  cmds: {}, filters: { q: '', owned: false },
+  int(v, min, max, def) {
+    const n = parseInt(v, 10);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def;
+  },
+  ownedCount() { return Object.values(Store.get('account.cmds', {})).filter((r) => r && r.own).length; },
+  rec(id) {
+    const r = this.cmds[id] || {};
+    return { own: !!r.own, lv: this.int(r.lv, 1, 60, 1), stars: this.int(r.stars, 0, 5, 0), sk: [0, 1, 2, 3].map((i) => this.int((r.sk || [])[i], 1, 5, 1)) };
+  },
+  target(c) { return parseSkillOrder(c.skill).slice(0, 4).map((n) => Math.max(1, Number(n) || 1)); },
+  /** Progreso 0-100 frente al orden de habilidades recomendado. */
+  progress(c, r) {
+    const t = this.target(c);
+    const denom = t.reduce((a, n) => a + (n - 1), 0);
+    const skillPct = denom ? t.reduce((a, n, i) => a + (Math.min(r.sk[i], n) - 1), 0) / denom : 1;
+    const lvPct = r.lv / 60, starPct = r.stars / 5;
+    const pct = c.type === 'gather' ? 0.6 * skillPct + 0.4 * lvPct : 0.5 * skillPct + 0.3 * lvPct + 0.2 * starPct;
+    return Math.round(pct * 100);
+  },
+  nextStep(c, r) {
+    const t = this.target(c);
+    const i = t.findIndex((n, k) => r.sk[k] < n);
+    if (i >= 0) return `Sube la habilidad ${i + 1} al nivel ${t[i]} (ahora ${r.sk[i]}).`;
+    if (r.lv < 60) return `Sube el comandante al nivel 60 (ahora ${r.lv}).`;
+    if (c.type !== 'gather' && r.stars < 5) return `Sube estrellas con esculturas (ahora ${r.stars} de 5).`;
+    return 'Completo según el orden recomendado.';
+  },
+  init() {
+    this.cmds = Store.get('account.cmds', {});
+    this.filters = { ...this.filters, ...Store.get('account.filters', {}) };
+    $('#acc-search').value = this.filters.q;
+    $('#acc-owned').checked = !!this.filters.owned;
+    const upd = () => {
+      this.filters = { q: $('#acc-search').value, owned: $('#acc-owned').checked };
+      Store.set('account.filters', this.filters);
+      this.renderList();
+    };
+    $('#acc-search').addEventListener('input', debounce(upd, 120));
+    $('#acc-owned').addEventListener('change', upd);
+    const list = $('#acc-list');
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-acc-open]');
+      if (b) Commanders.open(b.dataset.accOpen);
+    });
+    list.addEventListener('change', (e) => {
+      const el = e.target.closest('[data-acc]');
+      if (!el) return;
+      const id = el.dataset.id, k = el.dataset.acc;
+      const c = DATA.commanders.find((x) => x.id === id);
+      if (!c) return;
+      const r = this.rec(id);
+      if (k === 'own') r.own = el.checked;
+      else if (k === 'lv') r.lv = this.int(el.value, 1, 60, 1);
+      else if (k === 'stars') r.stars = this.int(el.value, 0, 5, 0);
+      else if (k === 'sk') r.sk[Number(el.dataset.i)] = this.int(el.value, 1, 5, 1);
+      this.cmds[id] = r;
+      Store.set('account.cmds', this.cmds);
+      const card = el.closest('[data-card]');
+      if (k === 'own' && this.filters.owned && !r.own) this.renderList();
+      else if (card) {
+        card.outerHTML = this.card(c);
+        const sel = `[data-id="${id}"][data-acc="${k}"]` + (k === 'sk' ? `[data-i="${el.dataset.i}"]` : '');
+        const again = $(sel, list);
+        if (again) again.focus();
+      }
+      this.renderStats();
+      Dashboard.renderStats();
+    });
+    this.render();
+  },
+  render() { this.renderStats(); this.renderList(); },
+  renderStats() {
+    const owned = DATA.commanders.filter((c) => this.rec(c.id).own);
+    const prog = owned.map((c) => this.progress(c, this.rec(c.id)));
+    const avg = prog.length ? Math.round(prog.reduce((a, b) => a + b, 0) / prog.length) : 0;
+    const stars = owned.reduce((a, c) => a + this.rec(c.id).stars, 0);
+    $('#acc-stats').innerHTML = [
+      ['🛡️ Comandantes que tienes', `${owned.length} / ${DATA.commanders.length}`],
+      ['📈 Progreso medio', avg + '%'],
+      ['⭐ Estrellas en total', stars],
+      ['🏁 Completos', prog.filter((p) => p >= 100).length]
+    ].map(([l, n]) => `<div class="stat"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div></div>`).join('');
+  },
+  card(c) {
+    const r = this.rec(c.id), t = this.target(c), id = esc(c.id);
+    const pct = this.progress(c, r);
+    const opts = (from, to, cur, suffix) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
+      .map((n) => `<option value="${n}" ${n === cur ? 'selected' : ''}>${n}${suffix}</option>`).join('');
+    const body = r.own ? `
+      <div class="acc-fields">
+        <label>Nivel<input type="number" min="1" max="60" step="1" inputmode="numeric" value="${r.lv}" data-acc="lv" data-id="${id}"></label>
+        <label>Estrellas<select data-acc="stars" data-id="${id}">${opts(0, 5, r.stars, '★')}</select></label>
+        ${r.sk.map((v, i) => `<label>Hab. ${i + 1} <span class="muted small">(meta ${t[i]})</span><select data-acc="sk" data-i="${i}" data-id="${id}">${opts(1, 5, v, '')}</select></label>`).join('')}
+      </div>
+      <div class="progress-wrap"><div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div><span class="small muted">${pct}%</span></div>
+      <p class="small acc-next">➡️ ${esc(this.nextStep(c, r))}</p>` : '';
+    return `<article class="acc-card t-${c.type} ${r.own ? 'owned' : ''}" data-card="${id}">
+      <div class="acc-head">
+        <label class="check-inline"><input type="checkbox" data-acc="own" data-id="${id}" ${r.own ? 'checked' : ''}> <strong>${esc(c.name)}</strong></label>
+        <span class="badge ${c.rarity}">${c.rarity === 'legendary' ? 'Legendario' : 'Épico'}</span>
+        <span class="chip">${esc(DATA.typeLabels[c.type])}</span>
+        <button class="btn ghost small" type="button" data-acc-open="${id}">Ver ficha</button>
+      </div>${body}</article>`;
+  },
+  renderList() {
+    const q = norm(this.filters.q || '');
+    const list = DATA.commanders.filter((c) =>
+      (!this.filters.owned || this.rec(c.id).own) && (!q || norm(c.name + ' ' + c.tags.join(' ')).includes(q)));
+    $('#acc-list').innerHTML = list.length ? list.map((c) => this.card(c)).join('')
+      : `<div class="empty">${this.filters.owned ? 'Aún no has marcado ningún comandante. Desmarca «Solo los que tengo» para verlos todos.' : 'Sin resultados.'}</div>`;
   }
 };
 
@@ -1087,19 +1317,27 @@ const Events = {
     this.render();
   },
   list(items) { return `<ul class="plain">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`; },
+  sections(e) {
+    return [['Paso a paso', e.steps, false], ['Consejos F2P', e.f2p, false], ['Gemas', e.gems, false],
+      ['Aceleradores', e.speed, false], ['Qué priorizar en la tienda', e.shop, true]]
+      .filter(([, items]) => items && items.length)
+      .map(([t, items, full]) => `<div${full ? ' class="full"' : ''}><h4>${t}</h4>${this.list(items)}</div>`).join('');
+  },
+  sources(e) {
+    if (e.unverified) return '<div class="full"><p class="small muted">Esta ficha es orientativa: no he podido contrastarla con guías. Compárala con la pestaña del evento en el juego.</p></div>';
+    if (!e.src || !e.src.length) return '';
+    return `<div class="full"><p class="small muted">Fuentes: ${e.src.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join(' · ')}</p></div>`;
+  },
   render() {
     const q = norm($('#event-search').value || '');
     const list = DATA.events.filter((e) => !q || norm(e.name + ' ' + e.summary).includes(q));
     $('#event-list').innerHTML = list.length ? list.map((e) => `
       <details class="event" id="ev-${esc(e.id)}">
-        <summary><span class="ico">${e.icon}</span>${esc(e.name)}</summary>
+        <summary><span class="ico">${e.icon}</span>${esc(e.name)}${e.unverified ? ' <span class="badge verify">sin fuente contrastada</span>' : ''}</summary>
         <div class="body">
           <div class="full"><p>${esc(e.summary)}</p><p class="small muted">🗓 ${esc(e.freq)}</p></div>
-          <div><h4>Paso a paso</h4>${this.list(e.steps)}</div>
-          <div><h4>Consejos F2P</h4>${this.list(e.f2p)}</div>
-          <div><h4>Gemas</h4>${this.list(e.gems)}</div>
-          <div><h4>Aceleradores</h4>${this.list(e.speed)}</div>
-          <div class="full"><h4>Qué priorizar en la tienda</h4>${this.list(e.shop)}</div>
+          ${this.sections(e)}
+          ${this.sources(e)}
         </div>
       </details>`).join('') : '<div class="empty">Sin resultados.</div>';
   }
@@ -1194,6 +1432,7 @@ const RSS = {
         ? `<div class="callout bad"><strong>⚠️ Por encima de la protección del almacén:</strong> ${alerts.map((a) => `${a.icon} ${esc(a.name)} (+${fmt(a.exposed)})`).join(' · ')}. Si abres todo de golpe, esa parte quedaría expuesta a saqueos. Gasta, escuda o abre por tandas.</div>`
         : '<div class="callout good">Sin alertas. Si no has indicado la protección del almacén, introdúcela para recibir avisos.</div>'}
     </div>`;
+    Troops.render();
   }
 };
 
@@ -1250,6 +1489,83 @@ const Speed = {
       <p>Total absoluto: <span class="big-total">${minsToDHM(r.all).text}</span> <span class="muted small">(${fmt(r.all)} minutos)</span></p>
       <p class="small muted">Los universales sirven para cualquier actividad: no los sumes dos veces al planificar. Mantén Mayús pulsado al hacer clic en ± para sumar de 10 en 10.</p></div>`;
     Plan.render();
+    Troops.render();
+  }
+};
+
+/* ---------- Entrenamiento de tropas ---------- */
+DATA.troopPower = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 10 };
+const Troops = {
+  state: null,
+  def() { return { n: '', tier: '4', from: '0', bonus: '', food: '', wood: '', stone: '', gold: '', secs: '' }; },
+  num(v) { const n = parseFloat(String(v === undefined || v === null ? '' : v).replace(',', '.')); return Number.isFinite(n) && n > 0 ? n : 0; },
+  /** Cálculo puro. unit = coste por tropa; have = recursos disponibles; speedMin = minutos de aceleradores utilizables. */
+  compute({ n, tier, from, bonus, unit, secs }, have, speedMin) {
+    const res = ['food', 'wood', 'stone', 'gold'].map((id) => {
+      const need = (unit[id] || 0) * n, h = have[id] || 0;
+      return { id, need, have: h, missing: Math.max(0, need - h) };
+    });
+    const timeSecs = (secs * n) / (1 + (bonus || 0) / 100);
+    const timeMin = Math.ceil(timeSecs / 60);
+    const costed = ['food', 'wood', 'stone', 'gold'].filter((id) => (unit[id] || 0) > 0);
+    const afford = costed.length ? Math.min(...costed.map((id) => Math.floor((have[id] || 0) / unit[id]))) : null;
+    const power = tier > from ? n * (DATA.troopPower[tier] - (from ? DATA.troopPower[from] : 0)) : 0;
+    return { res, timeMin, afford, power, remainMin: Math.max(0, timeMin - speedMin), spareMin: Math.max(0, speedMin - timeMin) };
+  },
+  init() {
+    this.state = { ...this.def(), ...Store.get('calc.troops', {}) };
+    const tierOpts = (from) => [1, 2, 3, 4, 5].map((t) => `<option value="${t}">T${t}</option>`).join('');
+    $('#troops-body').innerHTML = `
+      <div class="callout">No he encontrado tablas de costes fiables, así que los introduces tú. En la pantalla de entrenamiento pon <strong>cantidad 1</strong> y apunta lo que pide y el tiempo que marca (en segundos).</div>
+      <div class="form-grid">
+        <label>Cantidad de tropas<input type="text" id="tr-n" placeholder="ej. 50k"></label>
+        <label>Tier a entrenar<select id="tr-tier">${tierOpts()}</select></label>
+        <label>Mejora desde<select id="tr-from"><option value="0">Entrenamiento nuevo</option>${[1, 2, 3, 4].map((t) => `<option value="${t}">T${t} → mejora</option>`).join('')}</select></label>
+        <label>Bonus de velocidad de entrenamiento (%)<input type="text" id="tr-bonus" placeholder="ej. 45"></label>
+        <label>🌾 Comida por tropa<input type="text" id="tr-food" placeholder="0"></label>
+        <label>🪵 Madera por tropa<input type="text" id="tr-wood" placeholder="0"></label>
+        <label>🪨 Piedra por tropa<input type="text" id="tr-stone" placeholder="0"></label>
+        <label>🪙 Oro por tropa<input type="text" id="tr-gold" placeholder="0"></label>
+        <label>Segundos por tropa<input type="text" id="tr-secs" placeholder="ej. 6"></label>
+      </div>
+      <div id="troops-result"></div>`;
+    const map = { 'tr-n': 'n', 'tr-tier': 'tier', 'tr-from': 'from', 'tr-bonus': 'bonus', 'tr-food': 'food', 'tr-wood': 'wood', 'tr-stone': 'stone', 'tr-gold': 'gold', 'tr-secs': 'secs' };
+    Object.entries(map).forEach(([id, k]) => { $('#' + id).value = this.state[k]; });
+    $('#troops-body').addEventListener('input', (e) => {
+      const k = map[e.target.id];
+      if (!k) return;
+      this.state[k] = e.target.value;
+      Store.set('calc.troops', this.state);
+      this.render();
+    });
+    $('[data-reset="troops"]').addEventListener('click', () => { Store.del('calc.troops'); this.init(); toast('Entrenamiento reiniciado'); });
+    this.render();
+  },
+  render() {
+    if (!this.state || !RSS.state || !Speed.state || !$('#troops-result')) return;
+    const st = this.state;
+    const have = {};
+    RSS.compute(RSS.state).rows.forEach((r) => { have[r.id] = r.total; });
+    const o = Speed.compute(Speed.state).own;
+    const speedMin = (o.train || 0) + (o.universal || 0);
+    const input = {
+      n: parseAmount(st.n), tier: Number(st.tier) || 4, from: Number(st.from) || 0, bonus: this.num(st.bonus), secs: this.num(st.secs),
+      unit: { food: this.num(st.food), wood: this.num(st.wood), stone: this.num(st.stone), gold: this.num(st.gold) }
+    };
+    const box = $('#troops-result');
+    if (!input.n) { box.innerHTML = '<p class="small muted">Escribe cuántas tropas quieres entrenar y lo que cuesta cada una.</p>'; return; }
+    const r = this.compute(input, have, speedMin);
+    const names = { food: '🌾 Comida', wood: '🪵 Madera', stone: '🪨 Piedra', gold: '🪙 Oro' };
+    const rows = r.res.filter((x) => x.need > 0).map((x) => `<tr><td>${names[x.id]}</td><td>${fmt(x.need)}</td><td>${fmt(x.have)}</td>
+      <td>${x.missing > 0 ? `<span style="color:var(--bad)">${fmt(x.missing)}</span>` : '✅'}</td></tr>`).join('');
+    const timeTxt = input.secs ? minsToDHM(r.timeMin).text : null;
+    box.innerHTML = `<div class="sum-box">
+      ${rows ? `<div class="table-wrap"><table class="table"><thead><tr><th>Recurso</th><th>Necesitas</th><th>Tienes (mochila + ciudad)</th><th>Faltan</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="small muted">Introduce el coste por tropa para comparar con tus recursos.</p>'}
+      ${r.afford !== null ? `<p>Con tus recursos actuales podrías entrenar como máximo <strong>${fmt(r.afford)}</strong> tropas.</p>` : ''}
+      ${timeTxt ? `<p>Tiempo de entrenamiento: <span class="big-total">${timeTxt}</span>${input.bonus ? ` <span class="muted small">(con +${input.bonus}% de velocidad)</span>` : ''}</p>
+        <p>Aceleradores de entrenamiento + universales: <strong>${minsToDHM(speedMin).text}</strong> → ${r.remainMin > 0 ? `te faltan <strong>${minsToDHM(r.remainMin).text}</strong>` : `te sobran <strong>${minsToDHM(r.spareMin).text}</strong>`}.</p>` : ''}
+      <p>Poder ganado: ${input.tier > input.from ? `≈ <strong>${fmt(r.power)}</strong>` : '<span style="color:var(--bad)">el tier destino debe ser mayor que el de origen</span>'} <span class="muted small">(poder por tropa: T1 = 1, T2 = 2, T3 = 3, T4 = 4, T5 = 10)</span></p>
+    </div>`;
   }
 };
 
@@ -1275,12 +1591,12 @@ const VIP = {
     this.state.overrides = this.state.overrides || {};
     const body = $('#vip-body');
     body.innerHTML = `
-      <div class="callout warn">Los puntos necesarios por nivel son <strong>aproximados</strong>. Abre tu pantalla VIP, copia los puntos reales del nivel objetivo en el campo correspondiente y se guardarán.</div>
+      <div class="callout">Los puntos son los <strong>acumulados desde 0</strong> hasta cada nivel (1 gema gastada = 1 punto VIP). Si tu pantalla VIP muestra otro valor, escríbelo en «Puntos necesarios»: se guarda y manda sobre la tabla.</div>
       <div class="form-grid">
         <label>Puntos VIP actuales<input type="text" id="vip-current" placeholder="ej. 2.350"></label>
         <label>VIP objetivo<select id="vip-target">${DATA.vip.map((v) => `<option value="${v.level}">VIP ${v.level}${DATA.vipKeyLevels.includes(v.level) ? ' ★' : ''}</option>`).join('')}</select></label>
         <label>Puntos necesarios para ese VIP<input type="text" id="vip-need" placeholder="de tu pantalla VIP"></label>
-        <label>Puntos VIP diarios (login/misiones)<input type="text" id="vip-daily" placeholder="ej. 50"></label>
+        <label>Puntos VIP diarios (login/misiones)<input type="text" id="vip-daily" placeholder="ej. 200 (máximo con racha)"></label>
         <label>Gemas que gastas al día en VIP<input type="text" id="vip-gems" placeholder="ej. 300"></label>
         <label>Puntos VIP por gema gastada<input type="text" id="vip-rate" placeholder="1"></label>
       </div>
@@ -1329,7 +1645,7 @@ const VIP = {
     const keyRows = DATA.vipKeyLevels.map((lv) => {
       const need = this.points(lv);
       const k = this.compute({ ...inp, targetPts: need });
-      return `<tr><td>VIP ${lv}</td><td>${fmt(need)}</td><td>${fmt(k.missing)}</td><td>${k.gemsNeeded === null ? '—' : fmt(k.gemsNeeded)}</td>
+      return `<tr><td>VIP ${lv}</td><td class="small">${esc(DATA.vipNotes[lv] || '')}</td><td>${fmt(need)}</td><td>${fmt(k.missing)}</td><td>${k.gemsNeeded === null ? '—' : fmt(k.gemsNeeded)}</td>
         <td>${k.missing === 0 ? '✅' : (k.days === null ? '—' : k.days + ' d')}</td></tr>`;
     }).join('');
     $('#vip-result').innerHTML = `
@@ -1337,8 +1653,8 @@ const VIP = {
       <p>Te faltan <span class="big-total">${fmt(r.missing)}</span> puntos VIP${r.gemsNeeded !== null ? ` · ≈ <strong>${fmt(r.gemsNeeded)}</strong> gemas (si todo el avance viniera de gastar gemas)` : ''}.</p>
       <p>${daysTxt}</p>
       <h3>Metas clave (cabezas doradas diarias, etc.)</h3>
-      <div class="table-wrap"><table class="table"><thead><tr><th>Meta</th><th>Puntos totales</th><th>Faltan</th><th>Gemas</th><th>Días</th></tr></thead><tbody>${keyRows}</tbody></table></div>
-      <p class="small muted">Estimación simple: no tiene en cuenta cambios en tu ingreso diario ni ofertas de VIP. Edita las metas en <code>DATA.vip</code> si el juego cambia.</p>`;
+      <div class="table-wrap"><table class="table"><thead><tr><th>Meta</th><th>Qué da</th><th>Puntos totales</th><th>Faltan</th><th>Gemas</th><th>Días</th></tr></thead><tbody>${keyRows}</tbody></table></div>
+      <p class="small muted">Estimación simple: no tiene en cuenta cambios en tu ingreso diario ni ofertas de VIP. Puntos según guías de la comunidad (${DATA.vipSources.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a>`).join(', ')}); el juego puede cambiarlos.</p>`;
   }
 };
 
@@ -1422,9 +1738,10 @@ DATA.kb = [
       '- Revisa la pestaña **Marchas & Parejas** para ver opciones por etapa y coste.'] },
   { id: 'vip', title: 'VIP', keys: ['vip'],
     a: ['**VIP (F2P / low spender):**',
-      '- Reclama el cofre y los puntos VIP cada día.',
-      '- Las metas VIP 6, 10, 12 y 14 suelen marcar saltos de recompensas diarias.',
-      '- Usa la calculadora **Gemas & VIP** con los puntos reales de tu pantalla para estimar días.',
+      '- Reclama el cofre y los puntos VIP cada día: con racha dan hasta 200 puntos diarios.',
+      '- 1 gema gastada = 1 punto VIP. Acumulados: VIP 6 = 11.500 · VIP 10 = 150.000 · VIP 12 = 350.000 · VIP 14 = 750.000.',
+      '- VIP 6: segunda cola de construcción permanente. VIP 10: escultura universal legendaria diaria. VIP 12: +5% ataque y defensa. VIP 14: 3 esculturas universales legendarias diarias.',
+      '- Usa la calculadora **Gemas & VIP** para estimar los días que te faltan.',
       '- No gastes gemas solo para subir de VIP si luego te faltan aceleradores.'] },
   { id: 'farm', title: 'Granjas', keys: ['granja', 'farm', 'cuenta granja'],
     a: ['**Cuentas granja:**',
@@ -1446,14 +1763,19 @@ DATA.kb = [
       '- Abre la ficha de cada comandante para ver el reparto orientativo.'] },
   { id: 'mtg', title: 'Más que Gemas', keys: ['mtg', 'mas que gemas', 'more than gems'],
     a: ['**Más que Gemas:**',
-      '- Gasta solo gemas que ya tenías destinadas a algo útil.',
-      '- Los primeros hitos suelen ser los de mejor retorno por gema.',
-      '- No subas hitos solo por la recompensa si no vas a usar lo que compras.'] },
+      '- Dura 2 días y se repite cada 2-3 meses, sin fecha fija.',
+      '- Con unas 25.000 gemas al día se desbloquean todas las recompensas (50.000 en total).',
+      '- Ahorra gemas y canjea códigos antes del evento.',
+      '- Orden de gasto según las guías: Libros del Pacto si no tienes CH 25, luego VIP 14, y después Rueda, tienda VIP o mensajero.',
+      '- 50.000 gemas en VIP y tienda VIP equivalen a unas 26 esculturas universales doradas.',
+      '- Si tu VIP está por debajo de 6, no esperes al evento para subirlo.'] },
   { id: 'wheel', title: 'Rueda de la Fortuna', keys: ['rueda', 'fortuna', 'wheel'],
     a: ['**Rueda de la Fortuna:**',
-      '- Usa siempre la tirada gratuita diaria.',
-      '- Las tiradas de pago solo si te sobran gemas; no es una inversión segura.',
-      '- Revisa qué premios están marcados como principales.'] },
+      '- Tienes 1 tirada gratis al empezar: úsala siempre.',
+      '- Las guías recomiendan centrarte en las primeras 10 tiradas.',
+      '- El cofre de hitos cuenta las tiradas totales y no se reinicia cada día.',
+      '- Se repite cada pocas semanas y la rueda de comandante cada 56 días.',
+      '- No pude confirmar el precio de las tiradas: míralo en el juego antes de gastar.'] },
   { id: 'gear', title: 'Equipamiento', keys: ['equipo', 'equipos', 'equipamiento', 'set ', 'forja', 'gear'],
     a: ['**Equipamiento:**',
       '- F2P: equipo morado con bono de set para tu tropa principal.',
@@ -1462,9 +1784,11 @@ DATA.kb = [
       '- No repartas equipo entre muchos comandantes: concentra en una marcha.'] },
   { id: 'mge', title: 'MGE', keys: ['mge', 'gobernador mas poderoso'],
     a: ['**MGE (Gobernador Más Poderoso):**',
-      '- Elige el comandante solo si va a ser parte de tu plan.',
-      '- Reserva aceleradores y recursos con antelación.',
-      '- Si no puedes quedar arriba, apunta a los hitos de participación y no gastes gemas.'] },
+      '- 6 etapas: Entrenamiento, Bárbaros, Recolección, Poder, Bajas y Sprint final (48 h).',
+      '- Mejorar de T4 a T5 es lo que más puntos da por acelerador; sin T5 las guías aconsejan saltarse el evento.',
+      '- Si eres F2P, prepárate 3 meses o más y activa la reserva de tropas 7 días antes.',
+      '- Manda a Juana de Arco o a Sarka a recolectar oro 2-3 días antes.',
+      '- Premio: elegir las esculturas de 1 de 3 comandantes legendarios.'] },
   { id: 't4', title: 'T4 de infantería', keys: ['t4', 't5', 'tier 4', 'infanteria t4'],
     a: ['**Camino a T4 de infantería:**',
       '- Sube los edificios militares y la Academia al nivel exigido.',
@@ -1851,8 +2175,11 @@ const Chat = {
   playerContext() {
     if (!Store.get('chat.ctx', true)) return '';
     const favs = Commanders.favs.map((id) => (DATA.commanders.find((c) => c.id === id) || {}).name).filter(Boolean);
+    const mine = DATA.commanders.map((c) => [c, Account.rec(c.id)]).filter(([, r]) => r.own).slice(0, 25)
+      .map(([c, r]) => `${c.name} (nivel ${r.lv}, ${r.stars} estrellas, habilidades ${r.sk.join('/')})`);
     return `\n\nContexto del jugador (úsalo solo si ayuda): Ayuntamiento ${Dashboard.chLevel}` +
-      (favs.length ? `; comandantes favoritos: ${favs.join(', ')}` : '') + '.';
+      (favs.length ? `; comandantes favoritos: ${favs.join(', ')}` : '') +
+      (mine.length ? `; comandantes que tiene: ${mine.join(', ')}` : '') + '.';
   },
   buildHistory(msgs) {
     const out = [];
@@ -2130,7 +2457,7 @@ const Search = {
    5) ARRANQUE
    ===================================================================== */
 function boot() {
-  const mods = [Theme, Modal, Router, Dashboard, Commanders, Pairings, Events, Countdowns, RSS, Speed, Plan, VIP, Glossary, Search, Backup, Chat];
+  const mods = [Theme, Modal, Router, Dashboard, Commanders, Account, Pairings, Events, Countdowns, RSS, Speed, Plan, Troops, VIP, Glossary, Search, Backup, Chat];
   mods.forEach((m) => {
     try { m.init(); } catch (err) { console.error('Error iniciando módulo', err); }
   });
@@ -2144,5 +2471,5 @@ if (typeof document !== 'undefined') {
 
 /* Exportación para pruebas en Node (no afecta al navegador) */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { DATA, parseAmount, minsToDHM, RSS, Speed, VIP, Plan, Search, Countdowns, chRequirements, mdLite, LocalEngine, norm };
+  module.exports = { DATA, Account, Troops, parseAmount, minsToDHM, RSS, Speed, VIP, Plan, Search, Countdowns, chRequirements, mdLite, LocalEngine, norm };
 }
