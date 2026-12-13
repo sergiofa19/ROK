@@ -2011,11 +2011,13 @@ async function prepareImage(file) {
 }
 
 /* ---------- Chat ---------- */
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const Chat = {
   messages: [], pending: null, busy: false,
   init() {
     this.messages = Store.get('chat.messages', []);
-    $('#api-model').value = Store.get('chat.model', 'gemini-2.5-flash');
+    if (Store.get('chat.model', '') === 'gemini-2.5-flash') Store.set('chat.model', DEFAULT_MODEL); // Google lo retiró para cuentas nuevas
+    $('#api-model').value = Store.get('chat.model', DEFAULT_MODEL);
     $('#api-ctx').checked = !!Store.get('chat.ctx', true);
     $('#api-ctx').addEventListener('change', (e) => Store.set('chat.ctx', e.target.checked));
     this.refreshMode();
@@ -2057,7 +2059,7 @@ const Chat = {
 
     $('#api-save').addEventListener('click', () => {
       const k = $('#api-key').value.trim();
-      const model = $('#api-model').value.trim() || 'gemini-2.5-flash';
+      const model = $('#api-model').value.trim() || DEFAULT_MODEL;
       if (k) Store.set('chat.apikey', k);
       Store.set('chat.model', model);
       $('#api-key').value = '';
@@ -2198,14 +2200,14 @@ const Chat = {
   },
   async askGemini(text, image, history) {
     const key = String(Store.get('chat.apikey', '')).trim();
-    const model = String(Store.get('chat.model', 'gemini-2.5-flash')).trim() || 'gemini-2.5-flash';
+    const model = String(Store.get('chat.model', DEFAULT_MODEL)).trim() || DEFAULT_MODEL;
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const parts = [{ text: text || 'Analiza esta captura de Rise of Kingdoms y dime qué debería revisar o mejorar.' }];
     if (image) parts.push({ inlineData: { mimeType: image.mime, data: image.base64 } });
     const body = {
       systemInstruction: { parts: [{ text: DATA.systemPrompt + this.playerContext() }] },
       contents: [...this.buildHistory(history), { role: 'user', parts }],
-      generationConfig: { temperature: 0.6, maxOutputTokens: 2048 }
+      generationConfig: { temperature: 0.6, maxOutputTokens: 4096 }
     };
     let res;
     try {
@@ -2217,6 +2219,10 @@ const Chat = {
     try { data = await res.json(); } catch (e) { /* sin cuerpo JSON */ }
     if (!res.ok) {
       const apiMsg = data && data.error && data.error.message ? data.error.message : '';
+      if (res.status === 404 && /no longer available|not found/i.test(apiMsg)) {
+        const sug = ((apiMsg.match(/use models\/([a-z0-9][a-z0-9.-]*)/i) || [])[1] || DEFAULT_MODEL).replace(/[.-]+$/, '');
+        throw new Error(`El modelo «${model}» ya no está disponible para tu cuenta. Cámbialo en «Configuración de API» por ${sug} y pulsa Guardar.`);
+      }
       const map = { 400: 'Petición o clave no válida', 401: 'Clave no autorizada', 403: 'Clave sin permiso o región no admitida', 404: 'Modelo no encontrado (revisa el nombre)', 429: 'Cuota agotada o demasiadas peticiones' };
       throw new Error(`${map[res.status] || 'Error ' + res.status}${apiMsg ? ': ' + apiMsg : ''}`);
     }
