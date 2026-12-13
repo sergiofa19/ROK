@@ -53,7 +53,7 @@ DATA.chGuideSource = 'Fuente: guía de alianza ("ch guide", 2026/12/06). Nivel d
     10: { items: [...base, ['academy', 9]] },
     11: { items: [...base, ['quarry', 10], ['stable', 10], ['hospital', 10]] },
     12: { items: [...base, ['storehouse', 11]] },
-    /* 13: falta en las capturas */
+    13: { items: [...base, ['lumber', 12], ['archery', 12]] },
     14: { items: [...base, ['alliance', 13], ['mine', 13], ['trading']] },
     15: { items: [...base, ['scout']] },
     16: { items: [...base, ['academy']] },
@@ -65,16 +65,15 @@ DATA.chGuideSource = 'Fuente: guía de alianza ("ch guide", 2026/12/06). Nivel d
     22: { items: [...base, ['lumber', 21], ['archery', 21], ['hospital', 21]] },
     23: { items: [...base, ['storehouse']] },
     24: { items: [...base, ['siege']] },
-    25: { items: [...base, ['mine'], ['trading']], note: 'La captura se corta aquí: la guía menciona "2k gems for blueprint…". Completa esta línea con la captura entera.' }
+    25: { items: [...base, ['mine'], ['trading']], note: 'Según la guía, este salto también cuesta 2.000 gemas para el plano (blueprint).' }
   };
 })();
 
 DATA.chNotes = [
   { ch: '2-5',   text: 'Aserradero, Campo de Tiro y Campamento de Exploración para CH2; después Muralla (nv 2-4) y Hospital 4. La Muralla manda desde CH3.' },
-  { ch: '6-12',  text: 'Cantera, Taberna y Muralla se suben en cada salto; cada nivel añade un edificio extra (Almacén, Granja, Cuartel, Centro de Alianza, Academia, Establo, Hospital).' },
-  { ch: '13',    text: 'Falta en la guía aportada: añade el CH13 en DATA.chGuide cuando tengas la captura.' },
+  { ch: '6-13',  text: 'Cantera, Taberna y Muralla se suben en cada salto; cada nivel añade un edificio extra (Almacén, Granja, Cuartel, Centro de Alianza, Academia, Establo, Hospital); CH13 pide Aserradero y Campo de Tiro a nv 12.' },
   { ch: '14-21', text: 'Siguen Cantera, Taberna y Muralla en todos los saltos; el extra alterna Centro de Alianza, Puesto Comercial, Campamento, Academia, Granja/Cuartel/Hospital, Almacén y Establo.' },
-  { ch: '22-25', text: 'CH22 pide Aserradero, Campo de Tiro y Hospital a nv 21; CH24 el Taller de Asedio; CH25 Mina de Oro y Puesto Comercial más gemas para el plano (según la guía).' }
+  { ch: '22-25', text: 'CH22 pide Aserradero, Campo de Tiro y Hospital a nv 21; CH24 el Taller de Asedio; CH25 Mina de Oro y Puesto Comercial más 2.000 gemas para el plano (según la guía).' }
 ];
 
 DATA.daily = [
