@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RoK · Biblia y Centro de Mando</title>
+  <meta name="color-scheme" content="dark light">
   <meta name="description" content="Biblia y Centro de Mando interactivo de Rise of Kingdoms: Ayuntamiento, comandantes, talentos, marchas, eventos, calculadoras y chat con capturas.">
   <meta name="theme-color" content="#0b0f19">
+  <script>try{var t=JSON.parse(localStorage.getItem("rokbible.v1.theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,7 +17,7 @@
   <header class="topbar">
     <button class="icon-btn" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">☰</button>
     <div class="brand-mini">⚔️ RoK Command</div>
-    <button class="icon-btn" id="topbar-chat" aria-label="Ir al chat">💬</button>
+    <div class="top-actions"><button class="icon-btn" id="topbar-search" aria-label="Buscar">🔎</button><button class="icon-btn" data-theme-toggle aria-label="Cambiar tema">☀️</button><button class="icon-btn" id="topbar-chat" aria-label="Ir al chat">💬</button></div>
   </header>
   <div class="scrim" id="scrim"></div>
 
@@ -27,6 +29,7 @@
         <div class="brand-sub">Biblia &amp; Centro de Mando</div>
       </div>
     </div>
+    <button class="btn ghost small search-btn" id="btn-search" type="button">🔎 Buscar <kbd>Ctrl K</kbd></button>
     <nav class="nav" id="nav">
       <button data-target="dashboard" class="nav-item active"><span>🏰</span> Panel &amp; Ayuntamiento</button>
       <button data-target="commanders" class="nav-item"><span>🛡️</span> Comandantes &amp; Talentos</button>
@@ -38,6 +41,7 @@
     </nav>
     <div class="sidebar-foot">
       <div class="muted small">Datos orientativos: verifica en el juego, los parches cambian cifras y metas.</div>
+      <button class="btn ghost small" data-theme-toggle type="button">☀️ Cambiar tema</button>
       <button class="btn ghost small" id="btn-export">⬇ Exportar mis datos</button>
       <label class="btn ghost small file-label">⬆ Importar<input type="file" id="file-import" accept="application/json" hidden></label>
     </div>
@@ -154,6 +158,21 @@
         <input type="search" id="event-search" placeholder="🔎 Buscar evento…" aria-label="Buscar evento">
         <button class="btn ghost small" id="events-toggle">Expandir / contraer todo</button>
       </div>
+      <article class="card" id="countdowns">
+        <h2>⏳ Mis cuentas atrás</h2>
+        <p class="small muted">Apunta la fecha y hora de tus eventos (cada reino tiene su calendario). Se guardan en tu navegador.</p>
+        <div class="cd-form">
+          <input type="text" id="cd-name" placeholder="Nombre (ej. MGE, inicio de KvK)" maxlength="60" aria-label="Nombre del evento">
+          <input type="datetime-local" id="cd-when" aria-label="Fecha y hora">
+          <button class="btn small" id="cd-add" type="button">Añadir</button>
+        </div>
+        <div class="quick" id="cd-quick">
+          <button type="button" data-name="MGE">MGE</button><button type="button" data-name="Inicio de KvK">KvK</button>
+          <button type="button" data-name="Arca de Osiris">Arca de Osiris</button><button type="button" data-name="Más que Gemas">MTG</button>
+          <button type="button" data-name="Fin de evento">Fin de evento</button>
+        </div>
+        <ul class="cd-list" id="cd-list"></ul>
+      </article>
       <div id="event-list"></div>
     </section>
 
@@ -181,6 +200,16 @@
         <div class="tabs" id="speed-tabs" role="tablist"></div>
         <div id="speed-body"></div>
         <div id="speed-summary"></div>
+      </article>
+
+      <article class="card" id="calc-plan">
+        <div class="card-head">
+          <h2>🎯 Planificador de aceleradores</h2>
+          <button class="btn ghost small" data-reset="plan">Reiniciar</button>
+        </div>
+        <p class="small muted">Compara lo que necesita tu objetivo con los aceleradores que metiste arriba.</p>
+        <div id="plan-body"></div>
+        <div id="plan-result"></div>
       </article>
 
       <article class="card" id="calc-vip">
@@ -245,6 +274,7 @@
             <button class="btn ghost small" id="api-clear">Borrar clave</button>
             <a class="small" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Obtener clave en Google AI Studio ↗</a>
           </div>
+          <label class="check-inline small"><input type="checkbox" id="api-ctx" checked> Compartir mi progreso (CH y comandantes favoritos) con la IA para respuestas más personalizadas</label>
           <p class="small muted">La clave se guarda en <code>localStorage</code> de este navegador y nunca está en el código. Con clave activa, el texto y las imágenes se envían a la API de Google. Usa una clave con límites de cuota y no la compartas en equipos ajenos.</p>
         </details>
 

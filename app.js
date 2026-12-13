@@ -226,6 +226,30 @@ DATA.commanders = [
     notes: ['Tiene dos builds: Rally (atacar objetivos y ciudades) y PvP (campo abierto, combina daño de habilidad y estadísticas de arquería).', 'Pareja citada como la mejor: Cyrus el Grande; también YSG para peleas grandes. Evitar a Tomyris.', 'La guía no da orden de habilidades: usa el estándar 5511.'] },
 ];
 
+/* Nodos concretos citados por las guías (nombres en inglés, como las guías los citan). Añade aquí más por id de comandante. */
+DATA.commanderNodes = {
+  bjorn: [
+    'Árbol de Infantería (build recomendada a jugadores nuevos, más aguante): Fleet of Foot, Elite Soldiers y Snare of Thorns.',
+    'Árbol de Habilidad: debuffs frecuentes y generación de ira para ciclar la activa.',
+    'Árbol de Ataque (build de daño): prioriza Rejuvenate y después Feral Nature.',
+    'La build de rally no merece la pena según la guía.'
+  ],
+  zhuge: [
+    'Campo abierto: Rejuvenate → Feral Nature → Venomous Sting (árbol de Arquería); los puntos sobrantes a Full Quiver y Razor Sharp.',
+    'Rally: parecida, pero invirtiendo en Razor Sharp y sin Feral Nature.'
+  ],
+  'joan-prime': [
+    'Solo 2 puntos en Rejuvenate (árbol de Apoyo): un tercer punto genera ira por encima del tope.',
+    'Emergency Protection es un nodo útil.',
+    'El resto de puntos, en el árbol de Caballería.'
+  ],
+  'scipio-prime': [
+    'Build principal: algo de ira y apoyo, y la mayoría de puntos en el árbol de Infantería. Rejuvenate solo necesita 2 puntos.',
+    'Con un comandante curador: Counterattack y Healing Elixir (Habilidad) y una inversión más corta en Infantería.',
+    'Alternativa de apoyo: igual pero sin Snare of Thorns.'
+  ]
+};
+
 /* Plantillas genéricas de talentos (74 puntos orientativos a nivel 60).
    split = [árbol rojo (tropa), amarillo (rol), azul (estilo de combate)] */
 DATA.talentTemplates = {
@@ -529,7 +553,24 @@ function debounce(fn, ms = 200) {
   return (...a) => { clearTimeout(id); id = setTimeout(() => fn(...a), ms); };
 }
 
-/** Admite "1.5m", "200k", "12.500", "12500". Devuelve entero >= 0. */
+function copyText(text) {
+  const fallback = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true, () => fallback());
+  }
+  return Promise.resolve(fallback());
+}
+
+/** Admite "1.5m\", "200k", "12.500", "12500". Devuelve entero >= 0. */
 function parseAmount(v) {
   if (v === null || v === undefined) return 0;
   if (typeof v === 'number') return isFinite(v) && v > 0 ? Math.round(v) : 0;
@@ -663,15 +704,24 @@ const Router = {
     document.body.classList.toggle('menu-open', open);
     $('#menu-toggle').setAttribute('aria-expanded', String(open));
   },
+  deep: null,
+  current: 'dashboard',
   fromHash(initial) {
-    const h = (location.hash || '').replace('#', '');
-    this.show(this.views.includes(h) ? h : 'dashboard', !initial);
+    const parts = (location.hash || '').replace('#', '').split('/');
+    const view = this.views.includes(parts[0]) ? parts[0] : 'dashboard';
+    this.deep = parts[1] ? decodeURIComponent(parts[1]) : null;
+    this.show(view, !initial);
+    if (!initial) this.handleDeep();
+  },
+  handleDeep() {
+    if (this.deep && this.current === 'commanders') Commanders.open(this.deep);
   },
   go(view) {
     if (location.hash !== '#' + view) location.hash = view; else this.show(view, true);
     this.toggleMenu(false);
   },
   show(view, scroll) {
+    this.current = view;
     $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + view));
     $$('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.target === view));
     if (scroll) window.scrollTo({ top: 0 });
@@ -825,6 +875,13 @@ const Commanders = {
     $('#modal-content').addEventListener('click', (e) => {
       const tab = e.target.closest('[data-build]');
       if (tab) this.switchBuild(tab);
+      const sh = e.target.closest('[data-share]');
+      if (sh) copyText(location.href.split('#')[0] + '#commanders/' + encodeURIComponent(sh.dataset.share)).then((ok) => toast(ok ? 'Enlace copiado' : 'No se pudo copiar'));
+      const st = e.target.closest('[data-share-text]');
+      if (st) {
+        const cc = DATA.commanders.find((x) => x.id === st.dataset.shareText);
+        if (cc) copyText(this.summaryText(cc)).then((ok) => toast(ok ? 'Resumen copiado' : 'No se pudo copiar'));
+      }
       const fav = e.target.closest('[data-modal-fav]');
       if (fav) { this.toggleFav(fav.dataset.modalFav); fav.textContent = this.favs.includes(fav.dataset.modalFav) ? '★ Quitar de favoritos' : '☆ Añadir a favoritos'; }
     });
@@ -906,6 +963,18 @@ const Commanders = {
     $$('[data-build]', $('#modal-content')).forEach((t) => t.classList.toggle('active', t === tab));
     $('#build-holder').innerHTML = this.talentVis(c, tab.dataset.build);
   },
+  summaryText(c) {
+    const lv = c.rarity === 'legendary' ? 'Legendario' : 'Épico';
+    const nm = norm(c.name.replace(/\(.*?\)/g, '').trim());
+    const pairs = DATA.pairings.filter((p) => norm(p.primary + ' ' + p.secondary).includes(nm)).map((p) => `${p.primary} + ${p.secondary}`);
+    return [
+      `${c.name} — ${lv}, ${DATA.typeLabels[c.type]} (${c.tags.join(' / ')})`,
+      c.why,
+      c.type === 'gather' ? '' : `Orden de habilidades: ${c.skill}`,
+      `Roles: ${c.roles.map((r) => DATA.roleLabels[r] || r).join(', ')}`,
+      pairs.length ? 'Parejas: ' + pairs.join('; ') : ''
+    ].filter(Boolean).join('\n');
+  },
   open(id) {
     const c = DATA.commanders.find((x) => x.id === id);
     if (!c) return;
@@ -926,6 +995,9 @@ const Commanders = {
       <p class="small muted">Roles: ${c.roles.map((r) => esc(DATA.roleLabels[r] || r)).join(', ')} · Temporadas: ${c.seasons.map((s) => esc(DATA.seasonLabels[s])).join(', ')}</p>
       <button class="btn ghost small" data-modal-fav="${esc(c.id)}">${this.favs.includes(c.id) ? '★ Quitar de favoritos' : '☆ Añadir a favoritos'}</button>
 
+      <button class="btn ghost small" data-share="${esc(c.id)}">🔗 Copiar enlace</button>
+      <button class="btn ghost small" data-share-text="${esc(c.id)}">📋 Copiar resumen</button>
+
       <h2>Orden óptimo de subida de habilidades</h2>
       ${this.skillGuide(c)}
 
@@ -933,6 +1005,8 @@ const Commanders = {
       <p class="small muted">Reparto orientativo de 74 puntos (nivel 60). ★ nodos a buscar · ✖ nodos a evitar. Los nombres exactos de los nodos cambian según el comandante: busca el efecto indicado.</p>
       <div class="tabs build-tabs">${roles.map((r, i) => `<button class="tab ${i === 0 ? 'active' : ''}" data-build="${esc(r)}" data-cmdid="${esc(c.id)}">${esc(DATA.talentTemplates[r].label)}</button>`).join('')}</div>
       <div id="build-holder">${roles.length ? this.talentVis(c, roles[0]) : ''}</div>
+
+      ${(DATA.commanderNodes[c.id] || []).length ? `<h2>Nodos concretos citados por las guías</h2><ul class="plain">${DATA.commanderNodes[c.id].map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p class="small muted">Nombres tal como los citan las guías en inglés; en tu cliente pueden variar.</p>` : ''}
 
       <h2>Prioridad de equipamiento</h2>
       <div class="gear-grid">
@@ -964,6 +1038,14 @@ const Pairings = {
     $('#pair-tier').value = this.state.tier;
     $('#pair-troop').addEventListener('change', (e) => { this.state.troop = e.target.value; this.save(); this.render(); });
     $('#pair-tier').addEventListener('change', (e) => { this.state.tier = e.target.value; this.save(); this.render(); });
+    $('#pair-grid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-copy-pair]');
+      if (!b) return;
+      const p = DATA.pairings.find((x) => x.id === b.dataset.copyPair);
+      if (!p) return;
+      const txt = `${p.primary} + ${p.secondary} (${p.tier === 'f2p' ? 'F2P' : 'Meta'}, ${p.mode})\nPor qué funciona: ${p.why}\nEvita: ${p.avoid}`;
+      copyText(txt).then((ok) => toast(ok ? 'Marcha copiada' : 'No se pudo copiar'));
+    });
     this.render();
   },
   save() { Store.set('pair.state', this.state); },
@@ -978,7 +1060,7 @@ const Pairings = {
       (s.troop === 'all' || p.troop === s.troop) &&
       (s.tier === 'all' || p.tier === s.tier));
     $('#pair-grid').innerHTML = list.length ? list.map((p) => `
-      <article class="pair-card t-${p.troop}">
+      <article class="pair-card t-${p.troop}" id="pair-${esc(p.id)}">
         <div class="names">${esc(p.primary)} <small>(principal)</small><br>+ ${esc(p.secondary)} <small>(secundario)</small></div>
         <div class="row">
           <span class="badge ${p.tier}">${p.tier === 'f2p' ? 'F2P / bajo coste' : 'Meta / ballena'}</span>
@@ -989,6 +1071,7 @@ const Pairings = {
         <div class="why"><strong>Por qué funciona:</strong> ${esc(p.why)}</div>
         <div class="err"><strong>Evita:</strong> ${esc(p.avoid)}</div>
         <div class="small muted">${p.stages.map((x) => esc(DATA.seasonLabels[x])).join(' · ')}</div>
+        <div><button class="btn ghost small" data-copy-pair="${esc(p.id)}">📋 Copiar marcha</button></div>
       </article>`).join('') : '<div class="empty">No hay parejas con estos filtros. Prueba con otra etapa o tropa.</div>';
   }
 };
@@ -1167,6 +1250,7 @@ const Speed = {
       </tbody></table></div>
       <p>Total absoluto: <span class="big-total">${minsToDHM(r.all).text}</span> <span class="muted small">(${fmt(r.all)} minutos)</span></p>
       <p class="small muted">Los universales sirven para cualquier actividad: no los sumes dos veces al planificar. Mantén Mayús pulsado al hacer clic en ± para sumar de 10 en 10.</p></div>`;
+    Plan.render();
   }
 };
 
@@ -1495,13 +1579,57 @@ const LocalEngine = {
     }
     return null;
   },
+  commanderMatches(text) {
+    const t = norm(text);
+    if (!t.trim()) return [];
+    const alias = { pelagio: 'pelagius' };
+    const raw = t.split(/[^a-z0-9]+/).filter(Boolean);
+    const words = raw
+      .filter((w, i) => !(w === 'mina' && ['de', 'del', 'oro'].includes(raw[i + 1])))
+      .map((w) => alias[w] || w);
+    const stop = ['prime', 'magno', 'grande', 'great', 'the'];
+    const out = [];
+    DATA.commanders.forEach((c) => {
+      const full = norm(c.name).replace(/\(.*?\)/g, '').trim();
+      let score = 0;
+      if (full && t.includes(full)) score = 100;
+      else {
+        norm(c.name).split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !stop.includes(w))
+          .forEach((w) => { if (words.includes(w)) score += w.length; });
+      }
+      if (score > 0) out.push({ c, score });
+    });
+    return out.sort((a, b) => b.score - a.score).slice(0, 2).map((x) => x.c);
+  },
+  commanderAnswer(c) {
+    const rarity = c.rarity === 'legendary' ? 'legendario' : 'épico';
+    const roles = c.roles.map((r) => DATA.roleLabels[r] || r).join(', ');
+    const lines = [
+      `**${c.name}** (${rarity}, ${DATA.typeLabels[c.type]}; ${c.tags.join(' / ')}):`,
+      c.why,
+      c.type === 'gather'
+        ? '- Sube solo su habilidad de recolección y su árbol de recolección.'
+        : `- Orden de habilidades: **${c.skill}** (la 1.ª a 5 antes de desbloquear las demás).`,
+      `- Roles: ${roles}.`
+    ];
+    (c.notes || []).slice(0, 3).forEach((n) => lines.push('- ' + n));
+    const nm = norm(c.name.replace(/\(.*?\)/g, '').trim());
+    const pairs = DATA.pairings.filter((p) => norm(p.primary + ' ' + p.secondary).includes(nm));
+    if (pairs.length) lines.push('- Parejas: ' + pairs.slice(0, 3).map((p) => `${p.primary} + ${p.secondary}`).join('; ') + '.');
+    if (c.verify) lines.push('- ⚠️ Algunos datos de este comandante están por verificar en el juego.');
+    return lines.join('\n');
+  },
   reply(text, image) {
     const parts = [];
     const ranked = this.score(text || '');
+    const cmds = this.commanderMatches(text || '');
     if (ranked.length) {
       parts.push(ranked[0].e.a.join('\n'));
       const extra = ranked.slice(1, 3).map((x) => x.e.title);
       if (extra.length) parts.push('También puede interesarte: ' + extra.join(', ') + '.');
+      if (cmds.length) parts.push('Tienes también la ficha de ' + cmds.map((c) => c.name).join(', ') + ' en la pestaña Comandantes.');
+    } else if (cmds.length) {
+      cmds.forEach((c) => parts.push(this.commanderAnswer(c)));
     }
     if (image) {
       const hint = this.imageContext(text, image.name);
@@ -1565,6 +1693,8 @@ const Chat = {
   init() {
     this.messages = Store.get('chat.messages', []);
     $('#api-model').value = Store.get('chat.model', 'gemini-2.5-flash');
+    $('#api-ctx').checked = !!Store.get('chat.ctx', true);
+    $('#api-ctx').addEventListener('change', (e) => Store.set('chat.ctx', e.target.checked));
     this.refreshMode();
 
     $('#quick-questions').innerHTML = DATA.quickQuestions.map((q) => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('');
@@ -1719,6 +1849,12 @@ const Chat = {
       $('#chat-send').disabled = false;
     }
   },
+  playerContext() {
+    if (!Store.get('chat.ctx', true)) return '';
+    const favs = Commanders.favs.map((id) => (DATA.commanders.find((c) => c.id === id) || {}).name).filter(Boolean);
+    return `\n\nContexto del jugador (úsalo solo si ayuda): Ayuntamiento ${Dashboard.chLevel}` +
+      (favs.length ? `; comandantes favoritos: ${favs.join(', ')}` : '') + '.';
+  },
   buildHistory(msgs) {
     const out = [];
     msgs.slice(-8).forEach((m) => {
@@ -1741,7 +1877,7 @@ const Chat = {
     const parts = [{ text: text || 'Analiza esta captura de Rise of Kingdoms y dime qué debería revisar o mejorar.' }];
     if (image) parts.push({ inlineData: { mimeType: image.mime, data: image.base64 } });
     const body = {
-      systemInstruction: { parts: [{ text: DATA.systemPrompt }] },
+      systemInstruction: { parts: [{ text: DATA.systemPrompt + this.playerContext() }] },
       contents: [...this.buildHistory(history), { role: 'user', parts }],
       generationConfig: { temperature: 0.6, maxOutputTokens: 2048 }
     };
@@ -1768,14 +1904,238 @@ const Chat = {
   }
 };
 
+/* ---------- Tema claro / oscuro ---------- */
+const Theme = {
+  get() { return Store.get('theme', 'dark'); },
+  apply(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', t === 'light' ? '#f3efe4' : '#0b0f19');
+    $$('[data-theme-toggle]').forEach((b) => {
+      b.textContent = (t === 'light' ? '🌙' : '☀️') + (b.classList.contains('icon-btn') ? '' : ' Cambiar tema');
+      b.setAttribute('aria-label', t === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    });
+  },
+  init() {
+    this.apply(this.get());
+    $$('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+      const t = this.get() === 'light' ? 'dark' : 'light';
+      Store.set('theme', t); this.apply(t);
+    }));
+  }
+};
+
+/* ---------- Cuentas atrás de eventos ---------- */
+const Countdowns = {
+  items: [],
+  remaining(ts, now) {
+    const d = ts - (now === undefined ? Date.now() : now);
+    return d > 0 ? minsToDHM(d / 60000).text : null;
+  },
+  init() {
+    const cutoff = Date.now() - 7 * 86400000;
+    this.items = Store.get('countdowns', []).filter((i) => i && i.ts > cutoff);
+    $('#cd-add').addEventListener('click', () => this.add());
+    $('#cd-quick').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-name]');
+      if (b) { $('#cd-name').value = b.dataset.name; $('#cd-when').focus(); }
+    });
+    $('#cd-list').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-del]');
+      if (!b) return;
+      this.items = this.items.filter((i) => i.id !== b.dataset.del);
+      this.save(); this.render();
+    });
+    this.render();
+    setInterval(() => this.render(), 30000);
+  },
+  save() { Store.set('countdowns', this.items); },
+  add() {
+    const name = $('#cd-name').value.trim();
+    const ts = new Date($('#cd-when').value).getTime();
+    if (!name) { toast('Escribe un nombre'); return; }
+    if (!isFinite(ts)) { toast('Elige fecha y hora'); return; }
+    this.items.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 6), name: name.slice(0, 60), ts });
+    this.save();
+    $('#cd-name').value = '';
+    this.render();
+  },
+  render() {
+    const list = [...this.items].sort((a, b) => a.ts - b.ts);
+    $('#cd-list').innerHTML = list.length ? list.map((i) => {
+      const rem = this.remaining(i.ts);
+      const when = new Date(i.ts).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+      return `<li class="cd-item ${rem ? '' : 'past'}"><span class="cd-name">${esc(i.name)}</span>
+        <span class="small muted">${esc(when)}</span>
+        <strong class="cd-rem">${rem ? esc(rem) : 'ya empezó o terminó'}</strong>
+        <button type="button" class="icon-btn" data-del="${esc(i.id)}" aria-label="Borrar ${esc(i.name)}">✕</button></li>`;
+    }).join('') : '<li class="muted small">Aún no tienes cuentas atrás. Añade las fechas que veas en el juego (MGE, KvK, Arca...).</li>';
+  }
+};
+
+/* ---------- Planificador de aceleradores ---------- */
+const Plan = {
+  state: null,
+  acts: [
+    { id: 'build', name: 'Construcción', icon: '🏗️' },
+    { id: 'research', name: 'Investigación', icon: '🔬' },
+    { id: 'train', name: 'Entrenamiento', icon: '🛡️' },
+    { id: 'heal', name: 'Curación', icon: '❤️‍🩹' }
+  ],
+  /** needs: minutos por actividad; own: minutos de aceleradores específicos por categoría + universal. */
+  compute(needs, own) {
+    const rows = this.acts.map((a) => {
+      const need = Math.max(0, needs[a.id] || 0);
+      const specific = own[a.id] || 0;
+      return { ...a, need, specific, gap: Math.max(0, need - specific), spare: Math.max(0, specific - need) };
+    });
+    const universalNeeded = rows.reduce((t, r) => t + r.gap, 0);
+    const universalHave = own.universal || 0;
+    return { rows, universalNeeded, universalHave, ok: universalNeeded <= universalHave, diff: Math.abs(universalHave - universalNeeded) };
+  },
+  needMinutes(id) {
+    const v = (this.state && this.state[id]) || {};
+    return (v.d || 0) * 1440 + (v.h || 0) * 60 + (v.m || 0);
+  },
+  init() {
+    this.state = Store.get('calc.plan', {});
+    const body = $('#plan-body');
+    body.innerHTML = '<div class="table-wrap"><table class="table"><thead><tr><th>Actividad</th><th>Tiempo que necesitas</th></tr></thead><tbody>' +
+      this.acts.map((a) => {
+        const v = this.state[a.id] || {};
+        const unit = { d: 'días', h: 'horas', m: 'min' };
+        return `<tr><td>${a.icon} ${esc(a.name)}</td><td><div class="plan-in">` +
+          ['d', 'h', 'm'].map((u) => `<label>${unit[u]}<input type="number" min="0" step="1" inputmode="numeric" data-plan="${a.id}" data-unit="${u}" value="${v[u] || ''}" placeholder="0"></label>`).join('') +
+          '</div></td></tr>';
+      }).join('') + '</tbody></table></div>';
+    body.addEventListener('input', (e) => {
+      const i = e.target.closest('input[data-plan]');
+      if (!i) return;
+      const st = this.state[i.dataset.plan] = this.state[i.dataset.plan] || {};
+      st[i.dataset.unit] = Math.max(0, parseInt(i.value, 10) || 0);
+      Store.set('calc.plan', this.state);
+      this.render();
+    });
+    $('[data-reset="plan"]').addEventListener('click', () => {
+      Store.del('calc.plan'); this.state = {};
+      $$('input[data-plan]').forEach((i) => { i.value = ''; });
+      this.render(); toast('Planificador reiniciado');
+    });
+    this.render();
+  },
+  render() {
+    if (!this.state) return;
+    const own = Speed.compute(Speed.state).own;
+    const needs = {};
+    this.acts.forEach((a) => { needs[a.id] = this.needMinutes(a.id); });
+    const r = this.compute(needs, own);
+    const box = $('#plan-result');
+    if (!r.rows.some((x) => x.need > 0)) {
+      box.innerHTML = '<p class="small muted">Introduce el tiempo que necesitas en alguna actividad (por ejemplo, lo que pide la mejora que vas a hacer) para ver si te alcanza.</p>';
+      return;
+    }
+    box.innerHTML = `<div class="table-wrap"><table class="table"><thead><tr><th>Actividad</th><th>Necesitas</th><th>Tus específicos</th><th>Faltan (universales)</th><th>Sobran (no transferibles)</th></tr></thead><tbody>
+      ${r.rows.map((x) => `<tr><td>${x.icon} ${esc(x.name)}</td><td>${minsToDHM(x.need).text}</td><td>${minsToDHM(x.specific).text}</td>
+        <td>${x.gap ? `<strong>${minsToDHM(x.gap).text}</strong>` : '—'}</td><td>${x.spare ? minsToDHM(x.spare).text : '—'}</td></tr>`).join('')}
+      </tbody></table></div>
+      ${r.ok
+        ? `<div class="callout good">✅ Te alcanza. Necesitas <strong>${minsToDHM(r.universalNeeded).text}</strong> de universales y tienes ${minsToDHM(r.universalHave).text}; te sobran <strong>${minsToDHM(r.diff).text}</strong>.</div>`
+        : `<div class="callout bad">❌ No te alcanza. Necesitas <strong>${minsToDHM(r.universalNeeded).text}</strong> de universales y tienes ${minsToDHM(r.universalHave).text}: te faltan <strong>${minsToDHM(r.diff).text}</strong>.</div>`}
+      <p class="small muted">Se usan primero tus aceleradores específicos de cada categoría y los universales cubren lo que falte. Los específicos que sobran en una actividad no sirven para otra.</p>`;
+  }
+};
+
+/* ---------- Búsqueda global (Ctrl+K) ---------- */
+const Search = {
+  find(q) {
+    const t = norm(q).trim();
+    if (t.length < 2) return [];
+    const has = (s) => norm(s).includes(t);
+    const out = [];
+    DATA.commanders.forEach((c) => {
+      if (has(c.name + ' ' + c.tags.join(' ') + ' ' + c.why)) {
+        out.push({ kind: 'Comandante', icon: '🛡️', title: c.name, sub: `${DATA.typeLabels[c.type]} · ${c.rarity === 'legendary' ? 'Legendario' : 'Épico'}`, go: 'commander', id: c.id, rank: has(c.name) ? 0 : 1 });
+      }
+    });
+    DATA.pairings.forEach((p) => {
+      if (has(p.primary + ' ' + p.secondary + ' ' + p.why + ' ' + p.mode)) {
+        out.push({ kind: 'Pareja', icon: '⚔️', title: `${p.primary} + ${p.secondary}`, sub: p.mode, go: 'pairings', id: p.id, rank: has(p.primary + ' ' + p.secondary) ? 0 : 1 });
+      }
+    });
+    DATA.events.forEach((e) => {
+      if (has(e.name + ' ' + e.summary)) {
+        out.push({ kind: 'Evento', icon: e.icon, title: e.name, sub: e.freq, go: 'event', id: e.id, rank: has(e.name) ? 0 : 1 });
+      }
+    });
+    DATA.glossary.forEach((g) => {
+      if (has(g.t + ' ' + g.d)) {
+        out.push({ kind: 'Glosario', icon: '📖', title: g.t, sub: g.d, go: 'glossary', id: g.t, rank: has(g.t) ? 0 : 1 });
+      }
+    });
+    return out.sort((a, b) => a.rank - b.rank).slice(0, 30);
+  },
+  init() {
+    $('#btn-search').addEventListener('click', () => this.open());
+    $('#topbar-search').addEventListener('click', () => this.open());
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.open(); }
+    });
+    const mc = $('#modal-content');
+    mc.addEventListener('input', (e) => { if (e.target.id === 'gs-input') this.render(e.target.value); });
+    mc.addEventListener('keydown', (e) => {
+      if (e.target.id === 'gs-input' && e.key === 'Enter') { const f = $('.gs-item', mc); if (f) f.click(); }
+    });
+    mc.addEventListener('click', (e) => {
+      const r = e.target.closest('.gs-item');
+      if (r) this.go(r.dataset.go, r.dataset.id);
+    });
+  },
+  open() {
+    Router.toggleMenu(false);
+    Modal.open('<h2 style="margin-top:0">🔎 Buscar en toda la guía</h2><input type="search" id="gs-input" class="gs-input" placeholder="Comandante, pareja, evento o término…" aria-label="Buscar" autocomplete="off"><div id="gs-results"></div>', '');
+    $('#gs-input').focus();
+    this.render('');
+  },
+  render(q) {
+    const res = this.find(q);
+    $('#gs-results').innerHTML = q.trim().length < 2
+      ? '<p class="small muted">Escribe al menos 2 letras. Atajo: Ctrl+K.</p>'
+      : (res.length
+        ? res.map((r) => `<button type="button" class="gs-item" data-go="${esc(r.go)}" data-id="${esc(r.id)}"><span class="gs-ico">${r.icon}</span><span class="gs-main"><strong>${esc(r.title)}</strong><span class="small muted">${esc(r.kind)} · ${esc(r.sub)}</span></span></button>`).join('')
+        : '<p class="small muted">Sin resultados.</p>');
+  },
+  go(kind, id) {
+    Modal.close();
+    if (kind === 'commander') { Router.go('commanders'); Commanders.open(id); }
+    else if (kind === 'pairings') {
+      Router.go('pairings');
+      Pairings.state = { stage: 'all', troop: 'all', tier: 'all' };
+      $('#pair-troop').value = 'all'; $('#pair-tier').value = 'all';
+      Pairings.render();
+      setTimeout(() => { const el = $('#pair-' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
+    } else if (kind === 'event') {
+      Router.go('events');
+      $('#event-search').value = '';
+      Events.render();
+      const d = $('#ev-' + id);
+      if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); }
+    } else if (kind === 'glossary') {
+      Router.go('glossary');
+      $('#gloss-search').value = id;
+      Glossary.render();
+    }
+  }
+};
+
 /* =====================================================================
    5) ARRANQUE
    ===================================================================== */
 function boot() {
-  const mods = [Modal, Router, Dashboard, Commanders, Pairings, Events, RSS, Speed, VIP, Glossary, Backup, Chat];
+  const mods = [Theme, Modal, Router, Dashboard, Commanders, Pairings, Events, Countdowns, RSS, Speed, Plan, VIP, Glossary, Search, Backup, Chat];
   mods.forEach((m) => {
     try { m.init(); } catch (err) { console.error('Error iniciando módulo', err); }
   });
+  try { Router.handleDeep(); } catch (err) { console.error(err); }
 }
 
 if (typeof document !== 'undefined') {
@@ -1785,5 +2145,5 @@ if (typeof document !== 'undefined') {
 
 /* Exportación para pruebas en Node (no afecta al navegador) */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { DATA, parseAmount, minsToDHM, RSS, Speed, VIP, chRequirements, mdLite, LocalEngine, norm };
+  module.exports = { DATA, parseAmount, minsToDHM, RSS, Speed, VIP, Plan, Search, Countdowns, chRequirements, mdLite, LocalEngine, norm };
 }
