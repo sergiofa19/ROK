@@ -417,6 +417,129 @@ DATA.talentTrees = {
     avoid: ['Los talentos del final: no merecen los puntos.'], note: '' }
 };
 
+/* ---------- Usos, accesorios, equipo y builds por comandante ---------- */
+DATA.uses = {
+  open:     { label: 'Campo abierto', icon: '⚔️', desc: 'Peleas contra otros ejércitos en el mapa (KvK y Conquista).' },
+  rally:    { label: 'Rally', icon: '🏰', desc: 'Liderar o apoyar ataques conjuntos contra ciudades y estructuras.' },
+  garrison: { label: 'Guarnición', icon: '🛡️', desc: 'Defender ciudades y estructuras con tropas reforzadas.' },
+  pve:      { label: 'Bárbaros y fuertes', icon: '🐗', desc: 'Cazar bárbaros y atacar fuertes.' },
+  fast:     { label: 'Marcha rápida', icon: '💨', desc: 'Una marcha que se mueve rápido por el mapa.' },
+  gather:   { label: 'Recolección', icon: '🌾', desc: 'Recolectar recursos.' }
+};
+DATA.accessoriesByUse = {
+  open: { groups: [
+    { label: 'Elección general', items: [['Ring of Doom', '10% de probabilidad en ataques normales de +50% de todo el daño durante 2 s'], ['Horn of Fury', '30% de probabilidad en ataques normales de recuperar 50 de ira']] },
+    { label: 'Si tu marcha solo hace daño de habilidad', items: [['Pendant of Eternal Night', '+5% de daño de habilidad'], ['Horn of Fury', 'ira extra para lanzar la habilidad más veces']] }
+  ], budget: [['Silent Trial', 'controla la ira del enemigo'], ['Delane’s Amulet', 'reduce el daño de habilidad que recibes de marchas enemigas en área']], budgetNote: 'Pareja económica recomendada para KvK 1-3.' },
+  rally: { groups: [
+    { label: 'Líder del rally', items: [['Ring of Doom', 'daño extra en ataques normales'], ['Hero’s Hilt', 'daño de combo acumulable, bueno en peleas largas contra un objetivo'], ['Horn of Fury', 'alternativa de ira']] },
+    { label: 'Apoyo del rally', items: [['Concealed Dagger', '30% de probabilidad de reducir un 5% la vida del objetivo'], ['Mora’s Web', 'reduce la defensa un 4% y la velocidad de marcha de caballería un 8%']] }
+  ], budget: [], budgetNote: '' },
+  garrison: { groups: [
+    { label: 'Líder de guarnición', items: [['Vengeance', '+8% de daño de contraataque'], ['Scolas’ Lucky Coin', '10% de probabilidad de escudo al recibir ataques']] },
+    { label: 'Primera línea enfocada', items: [['Vengeance', 'contraataque'], ['Horn of Fury', 'o Scolas’ Lucky Coin para aguantar']] }
+  ], budget: [], budgetNote: '' },
+  pve: { groups: [
+    { label: 'Bárbaros', items: [['Savage Totem', '+10% de daño contra bárbaros']] }
+  ], budget: [], budgetNote: '' },
+  gather: { groups: [
+    { label: 'Recolección', items: [['Peter’s Sickle', '+10% de velocidad de recolección'], ['The Bard’s Pendant', '+5% de recursos recolectados']] }
+  ], budget: [], budgetNote: '' },
+  fast: { groups: [], budget: [], budgetNote: '' }
+};
+DATA.statFocus = {
+  infantry: { open: 'Defensa y salud', garrison: 'Salud y contraataque' }
+};
+DATA.gearPaths = {
+  infantry: {
+    stages: [
+      { label: 'Inicio (sin gastar)', items: ['Helm of Phoenix', 'Infantry Breastplate', 'Blessed Blade'] },
+      { label: 'F2P completo', items: ['Conjunto Windswept completo', 'Gatekeeper’s Shield (arma)', 'Karuak’s Humility (piernas)'] },
+      { label: 'Intermedio (épico)', items: ['Witch’s Lineage (casco)', 'Hope Cloak (pecho)', 'Gatekeeper’s Shield (arma)'] },
+      { label: 'Final (legendario)', items: ['Helm of the Conqueror (casco)', 'Hammer of the Sun and Moon (arma)', 'Hope Cloak (pecho)', 'Eternal Knight Legs (piernas)'] }
+    ],
+    priority: ['Hope Cloak es el primer legendario que recomienda la guía.', 'Pon antes equipo morado en todas tus marchas principales que perseguir legendarios.', 'Concentra el equipo en una marcha de infantería, no lo repartas.'],
+    sets: [['Windswept', '2 piezas: +2% ataque de tropa · 4 piezas: +4% velocidad de marcha'], ['Revival', '2 piezas: +3% ataque · 4 piezas: +3% defensa'], ['Eternal Empire (legendario)', '2 piezas: +3% defensa · 4: +10% velocidad de marcha · 6: +5% ataque de infantería']]
+  },
+  cavalry: {
+    stages: [
+      { label: 'Inicio (sin gastar)', items: ['Windswept War Helm', 'Windswept Breastplate', 'Vanguard Halberd (+ Vanguard Greaves)'] },
+      { label: 'Intermedio (épico)', items: ['Expedition War Helm (casco)', 'Heart of the Saint (arma)', 'Heavy Armor of the Hellish Wasteland (pecho)', 'Navar’s Control (guantes)', 'Ash of the Dawn (piernas)'] },
+      { label: 'Final (legendario)', items: ['Pride of the Khan (casco)', 'Sacred Dominion (arma)', 'Casco de KvK'] }
+    ],
+    priority: ['Primero el arma legendaria, después el casco de KvK y luego Hope Cloak.', 'No fabriques primero las botas legendarias de caballería: ganan muy poco sobre las moradas.', 'Pon antes equipo morado en todas tus marchas principales que perseguir legendarios.'],
+    sets: [['Windswept', '2 piezas: +2% ataque de tropa · 4 piezas: +4% velocidad de marcha'], ['Revival', '2 piezas: +3% ataque · 4 piezas: +3% defensa']]
+  },
+  archer: {
+    stages: [
+      { label: 'Inicio (sin gastar)', items: ['Helm of Phoenix', 'Milanese Plate', 'Blessed Blade'] },
+      { label: 'F2P', items: ['Revival Helm y Revival Greaves (2 piezas: bono de ataque)', 'Revival Plate', 'Golden Age (arma)'] },
+      { label: 'Intermedio (épico)', items: ['Dragons Breath Helm', 'Dragons Breath Plate', 'Dragons Breath Bow'] },
+      { label: 'Final (legendario)', items: ['Ancestral Mask of Night (casco)', 'The Hydras Blast (arma)', 'Fantastic Tassets (piernas) cuando apiles salud pura'] }
+    ],
+    priority: ['Mantén las Revival Greaves por el bono de 2 piezas hasta que cambies a Fantastic Tassets.', 'Pon antes equipo morado en todas tus marchas principales que perseguir legendarios.'],
+    sets: [['Revival', '2 piezas: +3% ataque · 4 piezas: +3% defensa']]
+  }
+};
+DATA.troopAdvice = {
+  infantry: 'Marcha de un solo tipo de tropa: infantería.',
+  cavalry: 'Marcha de un solo tipo de tropa: caballería.',
+  archer: 'Marcha de un solo tipo de tropa: arqueros.',
+  mixed: 'Depende de la marcha en la que lo uses; mira la pareja recomendada.',
+  gather: 'Tropas básicas: solo importa la capacidad de carga.'
+};
+DATA.gearSources = [
+  ['Riseofkingdomsguides: equipo', 'https://riseofkingdomsguides.com/rise-of-kingdoms-equipment-guide/'],
+  ['LDShop: guía de equipo', 'https://www.ldshop.gg/blog/rise-of-kingdoms/rok-equipment-guide.html'],
+  ['LDShop: accesorios', 'https://www.ldshop.gg/blog/rise-of-kingdoms/accessory-tier-list.html'],
+  ['LootBar: equipo de infantería', 'https://www.lootbar.com/blog/en/rise-of-kingdoms-ultimate-infantry-equipment-guide.html'],
+  ['AllClash: Zhuge Liang', 'https://www.allclash.com/best-zhuge-liang-builds-talents-skill-order-pairing-equipment-in-rise-of-kingdoms/'],
+  ['AllClash: Escipión Prime', 'https://www.allclash.com/best-scipio-prime-builds-talents-skill-order-pairing-equipment-in-rise-of-kingdoms/'],
+  ['AllClash: Juana de Arco Prime', 'https://www.allclash.com/best-joan-of-arc-prime-builds-talents-skill-order-pairing-equipment-in-rise-of-kingdoms/']
+];
+DATA.commanderBuilds = {
+  zhuge: {
+    troops: 'Marcha completa de arqueros.', formation: 'Cuña (Wedge)',
+    builds: {
+      open: [{ name: 'Build de campo abierto (la recomendada)', steps: ['Rejuvenate primero.', 'Después Feral Nature.', 'Después Venomous Sting, en el árbol de Arquería.', 'Los puntos que sobren, a Full Quiver y Razor Sharp.'] }],
+      rally: [{ name: 'Build de rally', steps: ['Mete los puntos en Razor Sharp para más daño.', 'Sin Feral Nature.'], note: 'Úsala solo si lideras el rally con Zhuge.' }]
+    },
+    pairNotes: [['Boudica Prime (secundaria)', 'La mejor pareja según la guía.'], ['Henry (principal)', 'Funciona, pero no destaca.'], ['Yi Seong-Gye', 'Común, pero flojo de velocidad de marcha.'], ['Nabucodonosor II', 'Mejor como secundario o tercera marcha de arqueros; Zhuge es frágil ahí.'], ['Ciro el Grande (secundario)', 'En campo abierto: comparte árboles y tiene buena velocidad de marcha.']],
+    src: ['AllClash: Zhuge Liang', 'https://www.allclash.com/best-zhuge-liang-builds-talents-skill-order-pairing-equipment-in-rise-of-kingdoms/']
+  },
+  'scipio-prime': {
+    troops: 'Marcha completa de infantería.', formation: 'Pincer (pinza)',
+    builds: {
+      open: [
+        { name: 'Build principal', steps: ['Reparte puntos equilibrados en el árbol de Apoyo; en Rejuvenate pon solo 2 puntos o te pasarás del tope de ira.', 'Después, todo al árbol de Infantería.'] },
+        { name: 'Variante de apoyo', steps: ['Salta Snare of Thorns.', 'Si vas con un sanador: Counterattack y Healing Elixir en el árbol de Habilidad, y recorta el árbol de Infantería.'] }
+      ]
+    },
+    pairNotes: [['Guan Yu', 'La pareja perfecta: el escudo de Escipión potencia su daño.'], ['Alejandro Magno', 'Aporta aguante y escudos.'], ['Trajano', 'Puede ir en una marcha mixta; se describe como una versión mejor de la marcha Trajano + Etelfleda.'], ['Cheok Jun-Gyeong', 'Escudo compartido que reduce el daño de habilidad enemigo.'], ['Honda Tadakatsu', 'Funciona con casi cualquier comandante.']],
+    src: ['AllClash: Escipión Prime', 'https://www.allclash.com/best-scipio-prime-builds-talents-skill-order-pairing-equipment-in-rise-of-kingdoms/']
+  },
+  'joan-prime': {
+    troops: 'Solo caballería.', formation: 'Cuña (Wedge)',
+    builds: {
+      open: [{ name: 'La única build que recomienda la guía (marcha de ataque)', steps: ['Rejuvenate en el árbol de Apoyo, con un máximo de 2 puntos.', 'Valora Emergency Protection.', 'El resto de los puntos, al árbol de Caballería.'] }]
+    },
+    pairNotes: [['Alejandro Nevsky', 'La pareja perfecta según la guía: añade una activa que pega muy fuerte y más ataque con caballería completa.'], ['Xiang Yu', 'Mucho daño por su debilitación, pero sin defensa: necesita vida y defensa de equipo.'], ['Honda Tadakatsu', 'Añade aguante; su daño de habilidad sube cuanto menos tropas queden.'], ['Mehmed II', 'Añade daño de habilidad y defensa.'], ['Julio César', 'No es primera opción: su buff activo se combina con el ataque extra de Juana en 5 segundos.']],
+    src: ['AllClash: Juana de Arco Prime', 'https://www.allclash.com/best-joan-of-arc-prime-builds-talents-skill-order-pairing-equipment-in-rise-of-kingdoms/']
+  },
+  bjorn: {
+    troops: 'Infantería.', formation: '',
+    builds: {
+      open: [
+        { name: 'Infantería y supervivencia (recomendada para jugadores nuevos)', steps: ['Árboles: Habilidad (debilitaciones frecuentes para generar ira), Infantería (aguante) y Ataque (ira al lanzar su activa).', 'Nodos citados: Rejuvenate y Feral Nature, Fleet of Foot, Elite Soldiers, Snare of Thorns y Tear of Blessing (hasta un 9% menos de bajas).'], note: 'En un servidor nuevo, úsalo como comandante de campo.' },
+        { name: 'Daño PvP', steps: ['Más generación de ira y daño de habilidad.'], note: 'A cambio, Bjorn muere antes.' }
+      ],
+      rally: [{ name: 'No recomendado', steps: ['La guía dice que una build de rally no merece la pena y que en un servidor viejo no vale como comandante de rally.'] }]
+    },
+    pairNotes: [['Sun Tzu', 'La mejor pareja según la guía: ira y daño en área.'], ['Boudica', 'Cura a las tropas; Bjorn no puede.'], ['Eulji Mundeok', 'Habilidades de daño y refuerza la defensa de la guarnición.'], ['Richard I', 'Opción secundaria de infantería.']],
+    src: ['Riseofkingdomsguides: Bjorn Ironside', 'https://riseofkingdomsguides.com/bjorn-ironside-talent-tree-builds-and-pairs/']
+  }
+};
+
 /* ---------- Eventos ---------- */
 DATA.events = [
   { id: 'mtg', name: 'Más que Gemas (MTG)', icon: '💎',
@@ -938,7 +1061,7 @@ const Dashboard = {
 
 /* ---------- Comandantes ---------- */
 const Commanders = {
-  filters: { q: '', rarity: 'all', spec: 'all', season: 'all', fav: false },
+  filters: { q: '', rarity: 'all', spec: 'all', season: 'all', use: 'all', fav: false },
   favs: [],
   init() {
     this.favs = Store.get('favs', []);
@@ -948,26 +1071,31 @@ const Commanders = {
     $('#cmd-rarity').value = this.filters.rarity;
     $('#cmd-spec').value = this.filters.spec;
     $('#cmd-season').value = this.filters.season;
+    $('#cmd-use').value = this.filters.use;
     $('#cmd-fav').checked = this.filters.fav;
     const upd = () => {
       this.filters = {
         q: $('#cmd-search').value, rarity: $('#cmd-rarity').value, spec: $('#cmd-spec').value,
-        season: $('#cmd-season').value, fav: $('#cmd-fav').checked
+        season: $('#cmd-season').value, use: $('#cmd-use').value, fav: $('#cmd-fav').checked
       };
       Store.set('cmd.filters', this.filters);
       this.render();
     };
     $('#cmd-search').addEventListener('input', debounce(upd, 120));
-    ['#cmd-rarity', '#cmd-spec', '#cmd-season', '#cmd-fav'].forEach((s) => $(s).addEventListener('change', upd));
+    ['#cmd-rarity', '#cmd-spec', '#cmd-season', '#cmd-use', '#cmd-fav'].forEach((s) => $(s).addEventListener('change', upd));
     $('#cmd-grid').addEventListener('click', (e) => {
       const fav = e.target.closest('[data-fav]');
       if (fav) { e.stopPropagation(); this.toggleFav(fav.dataset.fav); return; }
       const card = e.target.closest('[data-cmd]');
-      if (card) this.open(card.dataset.cmd);
+      if (card) this.open(card.dataset.cmd, this.filters.use);
     });
     $('#modal-content').addEventListener('click', (e) => {
       const tab = e.target.closest('[data-build]');
       if (tab) this.switchBuild(tab);
+      const st2 = e.target.closest('[data-sheet-tab]');
+      if (st2) { this.sheet.tab = st2.dataset.sheetTab; this.renderSheet(); }
+      const us = e.target.closest('[data-use]');
+      if (us) { this.sheet.use = us.dataset.use; this.renderSheet(); }
       const sh = e.target.closest('[data-share]');
       if (sh) copyText(location.href.split('#')[0] + '#commanders/' + encodeURIComponent(sh.dataset.share)).then((ok) => toast(ok ? 'Enlace copiado' : 'No se pudo copiar'));
       const st = e.target.closest('[data-share-text]');
@@ -994,6 +1122,7 @@ const Commanders = {
       (f.rarity === 'all' || c.rarity === f.rarity) &&
       (f.spec === 'all' || c.type === f.spec) &&
       (f.season === 'all' || c.seasons.includes(f.season)) &&
+      (f.use === 'all' || c.roles.includes(f.use)) &&
       (!f.fav || this.favs.includes(c.id)) &&
       (!q || norm(c.name + ' ' + c.tags.join(' ')).includes(q))
     );
@@ -1086,14 +1215,32 @@ const Commanders = {
     return `<h2>Guía de cada árbol</h2>
       <p class="small muted">Nodos en inglés, como aparecen en el juego. Fuente: <a href="${esc(su)}" target="_blank" rel="noopener noreferrer">${esc(sl)}</a>. La guía no publica cuántos puntos lleva cada nodo.</p>${blocks}`;
   },
-  open(id) {
+  /* ----- Ficha con pestañas y selector de uso ----- */
+  sheet: { id: null, tab: 'overview', use: 'open' },
+  usesOf(c) {
+    const list = c.type === 'gather' ? ['gather'] : c.roles.filter((r) => DATA.uses[r]);
+    return list.length ? list : ['open'];
+  },
+  pairUses(p) {
+    const m = norm(p.mode);
+    const u = [];
+    if (/campo abierto/.test(m)) u.push('open');
+    if (/rally|ataque a ciudades/.test(m)) u.push('rally');
+    if (/guarnicion/.test(m)) u.push('garrison');
+    if (/pve|barbaros/.test(m)) u.push('pve');
+    if (/recoleccion/.test(m)) u.push('gather');
+    if (/marcha rapida/.test(m)) u.push('fast');
+    return u;
+  },
+  relatedPairs(c) {
+    const nm = norm(c.name.replace(/\(.*?\)/g, '').trim());
+    return DATA.pairings.filter((p) => norm(p.primary + ' ' + p.secondary).includes(nm));
+  },
+  open(id, use) {
     const c = DATA.commanders.find((x) => x.id === id);
     if (!c) return;
-    const roles = c.type === 'gather' ? ['gather'] : c.roles.filter((r) => DATA.talentTemplates[r]);
-    const gear = DATA.gear[c.type] || DATA.gear.mixed;
-    const normName = (n) => norm(n.replace(/\(.*?\)/g, '').trim());
-    const myName = normName(c.name);
-    const related = DATA.pairings.filter((p) => norm(p.primary + ' ' + p.secondary).includes(myName));
+    const uses = this.usesOf(c);
+    this.sheet = { id, tab: 'overview', use: uses.includes(use) ? use : uses[0] };
     const html = `
       <h1 style="margin-bottom:.3rem">${esc(c.name)}</h1>
       <div class="row" style="display:flex;gap:.4rem;flex-wrap:wrap;align-items:center">
@@ -1102,35 +1249,130 @@ const Commanders = {
         ${c.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}
         ${c.verify ? '<span class="badge verify">datos por verificar en el juego</span>' : ''}
       </div>
+      <div class="use-picker" role="group" aria-label="Para qué lo quieres">
+        <span class="small muted">¿Para qué lo quieres?</span>
+        ${uses.map((u) => `<button type="button" class="use-chip" data-use="${u}">${DATA.uses[u].icon} ${esc(DATA.uses[u].label)}</button>`).join('')}
+      </div>
+      <div class="tabs sheet-tabs" role="tablist">
+        ${[['overview', 'Resumen'], ['talents', 'Talentos'], ['equip', 'Equipo'], ['pairs', 'Parejas y formación']]
+          .map(([k, l]) => `<button type="button" class="tab" role="tab" data-sheet-tab="${k}">${l}</button>`).join('')}
+      </div>
+      <div id="sheet-pane"></div>`;
+    Modal.open(html, 't-' + c.type);
+    this.renderSheet();
+  },
+  renderSheet() {
+    const c = DATA.commanders.find((x) => x.id === this.sheet.id);
+    if (!c) return;
+    const { tab, use } = this.sheet;
+    const root = $('#modal-content');
+    $$('[data-use]', root).forEach((b) => { const on = b.dataset.use === use; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+    $$('[data-sheet-tab]', root).forEach((b) => { const on = b.dataset.sheetTab === tab; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
+    const fn = { overview: 'paneOverview', talents: 'paneTalents', equip: 'paneEquip', pairs: 'panePairs' }[tab];
+    $('#sheet-pane').innerHTML = this[fn](c, use);
+  },
+  srcLine(list) {
+    const l = (list || []).filter(Boolean);
+    if (!l.length) return '';
+    return `<p class="small muted">Fuentes: ${l.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(n)}</a>`).join(' · ')}</p>`;
+  },
+  pairsForUse(c, use) {
+    const rel = this.relatedPairs(c);
+    const hit = rel.filter((p) => this.pairUses(p).includes(use));
+    return { list: hit.length ? hit : rel, exact: hit.length > 0 };
+  },
+  useSummary(c, use) {
+    const cb = DATA.commanderBuilds[c.id];
+    const b = cb && cb.builds && cb.builds[use] && cb.builds[use][0];
+    const tpl = DATA.talentTemplates[use];
+    const path = DATA.gearPaths[c.type];
+    const acc = DATA.accessoriesByUse[use];
+    const pr = this.pairsForUse(c, use);
+    const rows = [];
+    rows.push(['Talentos', b ? b.name : (tpl ? `plantilla general de ${tpl.label.toLowerCase()} (${tpl.split.join(' / ')} puntos en ${c.tags.slice(0, 3).join(', ')})` : 'sin plantilla para este uso')]);
+    if (path) rows.push(['Equipo', `${path.stages.map((x) => x.label).join(' → ')}`]);
+    if (acc && acc.groups.length) rows.push(['Accesorios', acc.groups[0].items.slice(0, 2).map((i) => i[0]).join(' + ')]);
+    if (cb && cb.formation) rows.push(['Formación', cb.formation]);
+    if (pr.list.length) rows.push(['Parejas', pr.list.slice(0, 3).map((p) => (norm(p.primary).includes(norm(c.name.replace(/\(.*?\)/g, '').trim())) ? p.secondary : p.primary)).join(', ')]);
+    return `<ul class="plain">${rows.map(([k, v]) => `<li><strong>${esc(k)}:</strong> ${esc(v)}</li>`).join('')}</ul>`;
+  },
+  paneOverview(c, use) {
+    return `
       <p style="margin-top:.7rem">${esc(c.why)}</p>
       <p class="small muted">Roles: ${c.roles.map((r) => esc(DATA.roleLabels[r] || r)).join(', ')} · Temporadas: ${c.seasons.map((s) => esc(DATA.seasonLabels[s])).join(', ')}</p>
       <button class="btn ghost small" data-modal-fav="${esc(c.id)}">${this.favs.includes(c.id) ? '★ Quitar de favoritos' : '☆ Añadir a favoritos'}</button>
-
       <button class="btn ghost small" data-share="${esc(c.id)}">🔗 Copiar enlace</button>
       <button class="btn ghost small" data-share-text="${esc(c.id)}">📋 Copiar resumen</button>
-
+      <h2>Para ${esc(DATA.uses[use].label.toLowerCase())}</h2>
+      <p class="small muted">${esc(DATA.uses[use].desc)} Cambia el uso arriba para ver otra recomendación.</p>
+      ${this.useSummary(c, use)}
       <h2>Orden óptimo de subida de habilidades</h2>
       ${this.skillGuide(c)}
-
-      <h2>Árbol de talentos</h2>
-      <p class="small muted">Reparto orientativo de 74 puntos (nivel 60). ★ nodos a buscar · ✖ nodos a evitar. Los nombres exactos de los nodos cambian según el comandante: busca el efecto indicado.</p>
-      <div class="tabs build-tabs">${roles.map((r, i) => `<button class="tab ${i === 0 ? 'active' : ''}" data-build="${esc(r)}" data-cmdid="${esc(c.id)}">${esc(DATA.talentTemplates[r].label)}</button>`).join('')}</div>
-      <div id="build-holder">${roles.length ? this.talentVis(c, roles[0]) : ''}</div>
-
-      ${(DATA.commanderNodes[c.id] || []).length ? `<h2>Nodos concretos citados por las guías</h2><ul class="plain">${DATA.commanderNodes[c.id].map((n) => `<li>${esc(n)}</li>`).join('')}</ul><p class="small muted">Nombres tal como los citan las guías en inglés; en tu cliente pueden variar.</p>` : ''}
-
-      ${this.treeDetails(c)}
-
-      <h2>Prioridad de equipamiento</h2>
-      <div class="gear-grid">
-        <div><h3>💚 Set económico / F2P</h3><ul class="plain">${gear.f2p.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
-        <div><h3>👑 Set óptimo</h3><ul class="plain">${gear.best.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></div>
-      </div>
-
-      ${c.notes && c.notes.length ? `<h2>Notas</h2><ul class="plain">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-      ${related.length ? `<h2>Parejas donde aparece</h2><ul class="plain">${related.map((p) => `<li><strong>${esc(p.primary)} + ${esc(p.secondary)}</strong> (${p.tier === 'f2p' ? 'F2P' : 'Meta'}, ${esc(p.mode)})</li>`).join('')}</ul>` : ''}
-    `;
-    Modal.open(html, 't-' + c.type);
+      ${c.notes && c.notes.length ? `<h2>Notas</h2><ul class="plain">${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
+  },
+  paneTalents(c, use) {
+    const cb = DATA.commanderBuilds[c.id];
+    const builds = (cb && cb.builds && cb.builds[use]) || [];
+    const tpl = DATA.talentTemplates[use];
+    const nodes = DATA.commanderNodes[c.id] || [];
+    const li = (a) => a.map((x) => `<li>${esc(x)}</li>`).join('');
+    return `<h2>Talentos para ${esc(DATA.uses[use].label.toLowerCase())}</h2>
+      ${builds.length
+        ? builds.map((b) => `<div class="build-card"><h3>${esc(b.name)}</h3><ol class="plain">${li(b.steps)}</ol>${b.note ? `<p class="small muted">${esc(b.note)}</p>` : ''}</div>`).join('') + this.srcLine([cb.src])
+        : `<div class="callout">Las guías que he consultado no tienen una build de ${esc(DATA.uses[use].label.toLowerCase())} para ${esc(c.name)}. Usa el reparto orientativo de abajo y la guía de cada árbol.</div>`}
+      ${tpl ? `<h3>Reparto orientativo: ${esc(tpl.label)}</h3>
+        <p class="small muted">Plantilla general de 74 puntos (nivel 60), no específica de este comandante. ★ nodos a buscar · ✖ nodos a evitar.</p>
+        ${this.talentVis(c, use)}` : ''}
+      ${nodes.length && !builds.length ? `<h3>Nodos concretos citados por las guías</h3><ul class="plain">${li(nodes)}</ul>` : ''}
+      ${this.treeDetails(c)}`;
+  },
+  paneEquip(c, use) {
+    const u = DATA.uses[use];
+    const acc = DATA.accessoriesByUse[use] || { groups: [], budget: [] };
+    const path = DATA.gearPaths[c.type];
+    const focus = (DATA.statFocus[c.type] || {})[use];
+    const items = (a) => a.map(([n, e]) => `<li><strong>${esc(n)}</strong>${e ? ' — ' + esc(e) : ''}</li>`).join('');
+    const accHtml = acc.groups.length
+      ? acc.groups.map((g) => `<div class="acc-group"><h4>${esc(g.label)}</h4><ul class="plain">${items(g.items)}</ul></div>`).join('') +
+        (acc.budget.length ? `<div class="acc-group"><h4>Opción económica</h4><ul class="plain">${items(acc.budget)}</ul>${acc.budgetNote ? `<p class="small muted">${esc(acc.budgetNote)}</p>` : ''}</div>` : '')
+      : '<p class="small muted">Las guías que consulté no recomiendan accesorios para este uso.</p>';
+    let gearHtml;
+    if (path) {
+      gearHtml = `<h3>Camino de equipo (${esc(DATA.typeLabels[c.type].toLowerCase())})</h3>
+        <ol class="stage-list">${path.stages.map((st) => `<li><strong>${esc(st.label)}</strong><ul class="plain">${st.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></li>`).join('')}</ol>
+        <h4>Prioridades</h4><ul class="plain">${path.priority.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+        <h4>Bonos de set</h4><ul class="plain">${path.sets.map(([n, e]) => `<li><strong>${esc(n)}</strong>: ${esc(e)}</li>`).join('')}</ul>`;
+    } else {
+      const g = DATA.gear[c.type] || DATA.gear.mixed;
+      gearHtml = `<h3>Consejos generales</h3><div class="gear-grid">
+        <div><h4>💚 F2P</h4><ul class="plain">${g.f2p.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div><h4>👑 Óptimo</h4><ul class="plain">${g.best.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
+        <p class="small muted">Para este tipo de comandante no he encontrado un camino de equipo detallado.</p>`;
+    }
+    return `<h2>Equipo para ${esc(u.label.toLowerCase())}</h2>
+      ${focus ? `<p><strong>Estadísticas a priorizar:</strong> ${esc(focus)}</p>` : ''}
+      <h3>Accesorios</h3>${accHtml}
+      ${gearHtml}
+      <p class="small muted">Los nombres de objetos están en inglés, como aparecen en el juego.</p>
+      ${this.srcLine(DATA.gearSources)}`;
+  },
+  panePairs(c, use) {
+    const cb = DATA.commanderBuilds[c.id];
+    const pr = this.pairsForUse(c, use);
+    const notes = (cb && cb.pairNotes) || [];
+    return `<h2>Formación y tropas</h2>
+      <ul class="plain">
+        <li><strong>Tropas:</strong> ${esc((cb && cb.troops) || DATA.troopAdvice[c.type] || '')}</li>
+        <li><strong>Formación:</strong> ${cb && cb.formation ? esc(cb.formation) : 'las guías consultadas no la indican para este comandante.'}</li>
+      </ul>
+      <h2>Parejas para ${esc(DATA.uses[use].label.toLowerCase())}</h2>
+      ${pr.list.length
+        ? (pr.exact ? '' : `<p class="small muted">Ninguna pareja está marcada para este uso; estas son todas las que tengo de ${esc(c.name)}.</p>`) +
+          pr.list.map((p) => `<div class="pair-mini t-${esc(p.troop)}"><div class="names"><strong>${esc(p.primary)}</strong> + ${esc(p.secondary)} <span class="badge ${p.tier}">${p.tier === 'f2p' ? 'F2P' : 'Meta'}</span>${p.verify ? ' <span class="badge verify">verificar</span>' : ''}</div>
+              <div class="small muted">${esc(p.mode)}</div>
+              <p>${esc(p.why)}</p><p class="small"><strong>Evita:</strong> ${esc(p.avoid)}</p></div>`).join('')
+        : '<p class="small muted">No tengo parejas guardadas para este comandante.</p>'}
+      ${notes.length ? `<h3>Qué dicen las guías de cada compañero</h3><ul class="plain">${notes.map(([n, t]) => `<li><strong>${esc(n)}</strong>: ${esc(t)}</li>`).join('')}</ul>${this.srcLine([cb.src])}` : ''}`;
   }
 };
 

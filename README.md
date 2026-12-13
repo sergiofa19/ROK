@@ -6,6 +6,8 @@ Guía F2P para ROK
 Web estática (HTML + CSS + JS vanilla) para Rise of Kingdoms, orientada a F2P / low spender: guía de Ayuntamiento CH 1-25, checklist diario, comandantes y talentos, parejas de marchas, eventos, calculadoras (RSS, aceleradores, gemas/VIP), glosario y chat con análisis de capturas.
 
 ## Novedades
+- **Fichas de comandante con pestañas** (Resumen, Talentos, Equipo, Parejas y formación) y selector **«¿Para qué lo quieres?»** (campo abierto, rally, guarnición, bárbaros, marcha rápida, recolección). Cambia las builds, los accesorios y las parejas. La lista también se filtra por uso.
+- **Equipo por tipo de tropa y por uso**: camino de equipo por etapas, bonos de set y accesorios recomendados para cada uso. Builds, formación y compañeros concretos para Zhuge Liang, Escipión Prime, Juana de Arco Prime y Bjorn.
 - **Mi cuenta**: marca tus comandantes, nivel, estrellas y habilidades; la barra de progreso compara con el orden recomendado de cada ficha.
 - **Tabla VIP real** (VIP 1-18, puntos acumulados) con lo que da cada meta clave.
 - **Eventos con fuentes**: MTG, Rueda, MGE, Karuak, Arca, Ceroli e Ian; KvK queda marcado como "sin fuente contrastada".

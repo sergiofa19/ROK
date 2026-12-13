@@ -439,3 +439,20 @@ details.tree summary { cursor: pointer; font-family: var(--font-ui); font-weight
 details.tree h4 { margin: .6rem 0 .2rem; }
 .event .body a, #calc-vip a, .modal-box a { color: var(--gold); }
 @media (max-width: 520px) { .acc-fields { grid-template-columns: repeat(2, 1fr); } .acc-list { grid-template-columns: 1fr; } }
+
+/* ---------- Ficha con pestañas y selector de uso ---------- */
+.use-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .9rem 0 .6rem; }
+.use-chip { font: inherit; font-size: .85rem; cursor: pointer; padding: .3rem .75rem; border-radius: 999px; color: var(--text); background: rgba(255, 255, 255, .05); border: 1px solid var(--line); }
+.use-chip:hover { background: rgba(212, 175, 55, .12); }
+.use-chip.active { background: var(--gold); color: #1a1405; border-color: var(--gold); font-weight: 600; }
+.use-chip:focus-visible { outline: 2px solid var(--amber); }
+.sheet-tabs { margin-bottom: .4rem; }
+.build-card { border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: .6rem .9rem; margin: .6rem 0; background: rgba(255, 255, 255, .03); }
+.build-card h3 { margin: 0 0 .3rem; }
+.acc-group { margin: .5rem 0; }
+.acc-group h4, .stage-list h4 { margin: .4rem 0 .2rem; }
+.stage-list { padding-left: 1.2rem; display: grid; gap: .5rem; }
+.pair-mini { border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; padding: .6rem .9rem; margin: .5rem 0; background: rgba(255, 255, 255, .03); }
+.pair-mini.t-infantry { border-left: 4px solid var(--inf); } .pair-mini.t-cavalry { border-left: 4px solid var(--cav); }
+.pair-mini.t-archer { border-left: 4px solid var(--arc); } .pair-mini.t-pve, .pair-mini.t-mixed { border-left: 4px solid var(--lead); }
+.pair-mini p { margin: .3rem 0; }
