@@ -1376,6 +1376,9 @@ const Commanders = {
   }
 };
 
+/* ---------- Plantilla inicial de «Mi cuenta» (se aplica una vez por versión, sin pisar lo que ya marcaste) ---------- */
+DATA.accountSeed = { version: 1, cmds: { 'sun-tzu': { lv: 43 }, bjorn: { lv: 30 }, joan: { lv: 27 }, keira: { lv: 1 } } };
+
 /* ---------- Mi cuenta ---------- */
 const Account = {
   cmds: {}, filters: { q: '', owned: false },
@@ -1408,6 +1411,13 @@ const Account = {
   },
   init() {
     this.cmds = Store.get('account.cmds', {});
+    if (Store.get('account.seed', 0) < DATA.accountSeed.version) {
+      Object.entries(DATA.accountSeed.cmds).forEach(([id, r]) => {
+        if (!this.cmds[id]) this.cmds[id] = { own: true, lv: r.lv, stars: r.stars || 0, sk: [1, 1, 1, 1] };
+      });
+      Store.set('account.cmds', this.cmds);
+      Store.set('account.seed', DATA.accountSeed.version);
+    }
     this.filters = { ...this.filters, ...Store.get('account.filters', {}) };
     $('#acc-search').value = this.filters.q;
     $('#acc-owned').checked = !!this.filters.owned;
