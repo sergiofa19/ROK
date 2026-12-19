@@ -10,7 +10,7 @@ Está hecha con HTML, CSS y JavaScript sin frameworks ni servidor: todo se ejecu
 
 ## Qué incluye
 
-- **Panel y Ayuntamiento:** guía de subida CH 2-25 con datos de una guía de alianza (falta CH13), checklist diario y planificador de aceleradores.
+- **Panel y Ayuntamiento:** guía de subida CH 2-25 con datos de una guía de alianza, checklist diario y planificador de aceleradores.
 - **Comandantes y talentos:** fichas con pestañas (resumen, talentos, equipo, parejas y formación) y selector de uso (campo abierto, rally, guarnición, bárbaros…).
 - **Mi cuenta:** marca tus comandantes, nivel, estrellas y habilidades, y compara tu progreso con el orden recomendado.
 - **Marchas y parejas, eventos y ROI:** con fuentes citadas; lo que no se ha podido contrastar queda marcado como «verificar».

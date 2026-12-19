@@ -819,13 +819,13 @@ function minsToDHM(total) {
   return { d, h, m, text: `${d}d ${h}h ${m}m` };
 }
 
-/** Markdown mínimo y seguro: **negrita**, `código`, listas "- " y párrafos. */
 // Solo se admiten miniaturas data:image en base64; cualquier otra cosa (p. ej. de una copia
 // de seguridad manipulada) se descarta para no inyectar HTML en el atributo src.
 function safeThumb(v) {
   return typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
 }
 
+/** Markdown mínimo y seguro: **negrita**, `código`, listas "- " y párrafos. */
 function mdLite(text) {
   const lines = String(text).split(/\r?\n/);
   let html = '';
