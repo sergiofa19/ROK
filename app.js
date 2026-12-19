@@ -819,6 +819,12 @@ function minsToDHM(total) {
   return { d, h, m, text: `${d}d ${h}h ${m}m` };
 }
 
+// Solo se admiten miniaturas data:image en base64; cualquier otra cosa (p. ej. de una copia
+// de seguridad manipulada) se descarta para no inyectar HTML en el atributo src.
+function safeThumb(v) {
+  return typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
+}
+
 /** Markdown mínimo y seguro: **negrita**, `código`, listas "- " y párrafos. */
 function mdLite(text) {
   const lines = String(text).split(/\r?\n/);
@@ -2363,7 +2369,7 @@ const Chat = {
       const meta = m.role === 'bot' ? `${time} · ${m.mode === 'ai' ? 'Gemini' : 'Guía local'}` : time;
       if (m.typing) return '<div class="msg bot"><span class="typing"><i></i><i></i><i></i></span></div>';
       return `<div class="msg ${cls} ${m.error ? 'error' : ''}">
-        ${m.thumb ? `<img src="${m.thumb}" alt="Captura adjunta">` : ''}
+        ${safeThumb(m.thumb) ? `<img src="${safeThumb(m.thumb)}" alt="Captura adjunta">` : ''}
         ${m.text ? mdLite(m.text) : ''}
         <div class="meta">${esc(meta)}</div></div>`;
     }).join('');
