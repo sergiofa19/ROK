@@ -18,10 +18,6 @@ Está hecha con HTML, CSS y JavaScript sin frameworks ni servidor: todo se ejecu
 - **Chat:** responde con una guía local por palabras clave; con tu clave de Gemini analiza capturas de verdad.
 - Búsqueda global (Ctrl+K), tema claro/oscuro y copia de seguridad exportable/importable.
 
-## Cómo usarlo
-
-Abre `index.html` en el navegador, o publícalo con GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root).
-
 ## Chat con IA (opcional)
 
 En «Preguntas & Capturas → Configuración de API» puedes pegar tu clave de la API de Gemini. Se guarda solo en el `localStorage` de tu navegador, nunca está en el código y no se incluye en las copias de seguridad.
@@ -34,10 +30,6 @@ app.js       lógica y datos (módulos: Store, Router, Commanders, Chat…)
 styles.css   estilos, tema claro/oscuro
 fonts/       tipografías alojadas en el repo (licencias OFL incluidas)
 ```
-
-## Ampliar datos
-
-Edita los arrays de `app.js`: `DATA.commanders`, `DATA.pairings`, `DATA.events`, `DATA.glossary`, `DATA.kb`. Los datos con etiqueta «verificar» no se pudieron contrastar: revísalos en el juego.
 
 ## Seguridad
 
